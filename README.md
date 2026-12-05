@@ -88,12 +88,9 @@ docs/                    the website (GitHub Pages serves this folder)
   content/packs/         approved Bahasa question packs
 tools/                   validate.mjs, publish.mjs and the tests (*.test.mjs)
 review.html              local page for reviewing draft batches (reads content/drafts/)
-PLAN.md                  full design, decisions and roadmap
 ```
 
 ## Phases
-
-The full roadmap is in `PLAN.md`.
 
 - **Phase 0–1 (done):** setup, the island, fishing (math) and bottles (Bahasa), spaced repetition, the parent view, pixel art, species, the coin system and the shop.
 - **Phase 2 (next):**
@@ -103,4 +100,4 @@ The full roadmap is in `PLAN.md`.
   - A full TKA practice exam (*Simulasi*).
 - **Phase 3:** IPAS in the Hutan Bakau area. TKA doesn't test IPAS, so it stays a small optional part.
   - **Built:** the islet, the boardwalk, the mangroves and the observation post.
-  - **Waiting:** the questions, which need the kelas VI IPAS topic list (see `PLAN.md` §9).
+  - **In progress:** the questions, based on the four chapters of his kelas VI IPAS book.
