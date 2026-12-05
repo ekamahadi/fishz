@@ -97,7 +97,7 @@ explore → cast / find bottle → ANSWER (= reel / sort / net / decode) → cat
   - Math waters ~30 min
   - Bahasa expeditions ~20 min (about 3 passages)
   - Free play ~10 min. Once the IPAS area exists in Phase 3, about 6 of these minutes go to it.
-- **Soft stop at 60 minutes:** "Senja tiba" (dusk falls). The boat returns to harbour and the daily reward pays out. Extra time earns nothing. A 20-20-20 eye-break nudge appears at 30 minutes.
+- **Soft stop at 60 minutes** *(removed 5 Dec 2026, see §9)*: "Senja tiba" (dusk falls). The boat returns to harbour and the daily reward pays out. Extra time earns nothing. A 20-20-20 eye-break nudge appears at 30 minutes.
 - **Weekly "Musim" (season):** one featured rare fish or species rotates each week, for novelty.
 
 ### How each TKA format becomes an action
@@ -301,7 +301,7 @@ Question content isn't stored on the device at all; it's fetched each session. T
 - **Math:** about 20 templates covering all 6 Bilangan sub-topics plus basic Pengukuran conversions (length, weight, time), **at levels 1–2 only**, in all 3 formats. Adaptation is capped at level 2 until the level-3 items arrive in Phase 2.
 - **Bahasa:** the first 40–50 approved passages (about 160–200 items), with expeditions and map fragments.
 - Leitner spaced-repetition engine with the 4 states, adaptive level mix, and pembahasan after wrong answers.
-- Coins, 3 rod upgrades bought with coins (no crafting questions yet), collection book, daily quests, 60-minute dusk stop.
+- Coins, 3 rod upgrades bought with coins (no crafting questions yet), collection book, daily quests, 60-minute dusk stop (removed in §9).
 - Parent view:
   - accuracy per subject and topic, and weak areas
   - time per day and streak (weekdays with ≥30 min; weekends never break it)
@@ -349,7 +349,7 @@ After the exam (8 Apr), stop development. The site keeps working with no upkeep.
 |---|---|
 | **Wrong answer keys** | Math keys are computed by code, and a test re-checks every generator. Bahasa items go through the evidence check, an independent AI re-solve and your approval. The in-game "Laporkan soal" button sets a suspect item aside immediately, and it doesn't count against him. |
 | **Novelty wears off** (usually after weeks 3–6) | Phase 2 lands around week 4 with a new island, rare fish and a crafting loop. Weekly Musim rotation and the collection book's visible topic mastery keep it going. Rewards pay for daily quests, not for grinding. |
-| **Too much screen time** | 60-minute dusk stop with nothing extra for overtime, a break nudge at 30 minutes, and minutes per day in the parent view. A weekend lock is possible but **not planned unless you want it**. |
+| **Too much screen time** | *(The 60-minute stop was removed on request, §9.)* 60-minute dusk stop with nothing extra for overtime, a break nudge at 30 minutes, and minutes per day in the parent view. A weekend lock is possible but **not planned unless you want it**. |
 | **Game format differs from the exam** | The question card copies the exam layout, all 3 official formats and *soal grup* are used, and weekly Simulasi builds 75-minute stamina. MCMA scoring is all-or-nothing because the official rule is unknown. |
 | **The framework changes for 2027** | Every item is tagged with element, topic, level and format, so re-weighting is a config change. **Re-check Pusmendik in January.** |
 | **His progress is lost** (browser data cleared, a different browser, incognito) | Weekly export from the parent view (you keep the file), `storage.persist()`, and a bookmark that always opens in the same browser. |
@@ -416,6 +416,13 @@ After the exam (8 Apr), stop development. The site keeps working with no upkeep.
 
 ## 8. Coins, species and the shop (decided 5 Dec 2026)
 
-- **Wrong answers cost 5 coins** (math and Bahasa), shown on every question ("jawaban salah −5 🪙") and in the result. Coins never go below 0. "Laporkan soal" gives the coins back. Reason: he answers carelessly; 5 coins equals a common fish, so guessing earns nothing.
+- **Wrong answers cost coins** (math and Bahasa; amounts changed in §9), shown on every question ("jawaban salah −5 🪙") and in the result. Coins never go below 0. "Laporkan soal" gives the coins back. Reason: he answers carelessly; 5 coins equals a common fish, so guessing earns nothing.
 - **Species (`docs/js/species.js`)**: 200 Indonesian sea creatures in one table, not tied to math topics. Rarity follows difficulty: level-1 question → Biasa (102), level-2 → Langka (76) with a 1-in-10 chance of Sangat langka (22), level-3 → Sangat langka. Sale price by rarity: 5 / 12 / 25. Protected species are left out on purpose. The first nine fish keep their old ids, and old gold counts fold into them. Add a species with one row.
 - **Shop (in Pasar Ikan)**: caping and kaos colours (30–120 coins; bought clothes can be switched freely) and six island décor pieces (60–500 coins) that stay on the island and never block walking. Add an item with one row in `SHOP` (and `DECOR` for décor).
+
+## 9. Penalty by difficulty, no daily limit, IPAS start (decided 5 Dec 2026)
+
+- **Penalty by difficulty, inversely:** a wrong answer costs 10 coins at level 1, 6 at level 2 and 3 at level 3 (`PENALTY` in `game.js`), never more than 15 (`MAX_PENALTY`) and never below 0 coins. Why not 15 at level 1: a level-1 fish sells for 5, so a 15-coin penalty would make him earn nothing at the engine's 75% target accuracy; at 10 he still gains from about 67% right.
+- **No daily limit:** the 60-minute "Senja tiba" stop is gone; he can play as long as he wants. Minutes are still counted for the parent view (60 minutes stays as a goal line) and the streak (≥30 min on a weekday). The limit of 2 new reading stories a day stays.
+- **Time of day:** the island's light follows the laptop's clock (pagi, siang, sore, malam), shown in the HUD. Cosmetic only.
+- **IPAS (Phase 3) started:** the Hutan Bakau islet with a boardwalk, mangroves and a Pos Pengamatan. Its questions are blocked on the topic list: the official Kurikulum Merdeka IPAS kelas VI book (buku.kemdikbud.go.id) can't be reached from Claude's environment, so the chapter list must come from you. Proposed format: short observation cards (40–80 words) with 2–3 items each, in the existing formats (PG, PGK MCMA, kategori), levels 1–3, through the same review routine; answers fill a Jurnal Alam. Not built yet: the IPAS pack format in `validate.mjs`, loading IPAS packs, and the Jurnal Alam.

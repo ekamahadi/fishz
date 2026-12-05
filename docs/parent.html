@@ -51,7 +51,7 @@ import { stateOf, streak, localDate, addDays, dayEntry, NEW_PASSAGES_PER_DAY } f
 import { TEMPLATES, TOPIC_NAMES } from './js/math.js';
 import { loadPassages } from './js/bank.js';
 
-const SAVE_KEY = 'nusakail-v1', PIN_KEY = 'nusakail-pin', DAILY_MIN = 60;
+const SAVE_KEY = 'nusakail-v1', PIN_KEY = 'nusakail-pin', DAILY_MIN = 60; // a goal shown on the chart, not a limit
 const BAHASA_NAMES = {
   kosakata: 'Kosakata', identifikasi_objek: 'Mengenali objek', ikhtisar: 'Ikhtisar & urutan', informasi_tersurat: 'Informasi tersurat',
   ide_pokok: 'Ide pokok', amanat: 'Amanat', tokoh: 'Tokoh & watak', peristiwa: 'Peristiwa & sebab', nilai: 'Nilai', perubahan: 'Perubahan',
@@ -120,7 +120,7 @@ async function show() {
   const sName = s => (s === 'matematika' ? 'Matematika' : 'Bahasa Indonesia');
   app.innerHTML = `<h1>Nusa Kail — parent view</h1>
   <div class="tiles" style="margin-bottom:1rem">
-    <div class="tile"><div class="k">Today</div><div class="v">${Math.floor(d.min)} <span class="muted">/ ${DAILY_MIN} min</span></div><div class="muted">${d.q} answers · ${pct(d.ok, d.q) ?? '—'}% right</div></div>
+    <div class="tile"><div class="k">Today</div><div class="v">${Math.floor(d.min)} <span class="muted">min (goal ${DAILY_MIN})</span></div><div class="muted">${d.q} answers · ${pct(d.ok, d.q) ?? '—'}% right</div></div>
     <div class="tile"><div class="k">Streak</div><div class="v">${streak(state, today)}</div><div class="muted">weekdays in a row with ≥30 min</div></div>
     <div class="tile"><div class="k">Last 7 days</div><div class="v">${Math.round(week)} <span class="muted">min</span></div><div class="muted">${days.slice(-7).filter(x => x.min > 0).length} days played</div></div>
     <div class="tile"><div class="k">Coins · fish in bag</div><div class="v">${state.player.coins}</div><div class="muted">${state.player.bag.length} fish · rod ${state.player.rod}/3</div></div>

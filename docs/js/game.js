@@ -5,7 +5,7 @@ import { SPECIES, SPECIES_BY_ID, TIER_NAMES, pickSpecies, pixels } from './speci
 import { loadPassages } from './bank.js';
 
 const SAVE_KEY = 'nusakail-v1';
-const DAILY_MIN = 60, TILE = 32, W = 48, H = 34;
+const TILE = 32, W = 48, H = 34;
 // Quality knob: the canvas renders at the screen's pixel ratio, up to this cap. Higher = sharper on
 // high-DPI screens but more pixels to draw each frame; lower it (e.g. 1.5) if an old laptop stutters.
 const MAX_PIXEL_RATIO = 3;
@@ -15,8 +15,10 @@ const RODS = [
   { name: 'Joran Karbon', bag: 30, bite: [900, 2000], cost: 400 },
 ];
 const PRICE = [0, 5, 12, 25];  // sale price by rarity tier (old saves: by question level, the same numbers)
-// A wrong answer costs coins, so reading carefully pays off. Never below 0. Same as a common fish's price.
-const PENALTY = 5;
+// A wrong answer costs coins by difficulty, inversely: a slip on an easy question costs more than on a hard one.
+// Index = question level (1 easy … 3 hard). Coins never go below 0 and one answer never costs more than MAX_PENALTY.
+const PENALTY = [0, 10, 6, 3], MAX_PENALTY = 15;
+const penaltyFor = level => Math.min(MAX_PENALTY, PENALTY[level] ?? PENALTY[1]);
 const MAPS_PER_CHEST = 8;
 
 // ── Save / load ────────────────────────────────────────────────
@@ -47,6 +49,7 @@ const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
 const ISLANDS = [
   { cx: 23, cy: 19, rx: 15, ry: 11, ring: { grass: 0.62, sand: 1, shallow: 1.45 } }, // Pulau utama
   { cx: 41, cy: 6, rx: 4.5, ry: 3.6, ring: { grass: 0.5, sand: 1, shallow: 1.6 } },  // Pulau Pustaka
+  { cx: 43, cy: 24, rx: 4, ry: 3.4, ring: { grass: 0.45, sand: 1, shallow: 1.7 } },   // Hutan Bakau (IPAS, Phase 3)
 ];
 const grid = [];
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -57,14 +60,19 @@ const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 'deep' : grid[y * W +
 const setT = (x, y, t) => { grid[y * W + x] = t; };
 for (let x = 2; x <= 10; x++) setT(x, 19, 'dock');                       // dermaga ke Teluk Bilangan
 for (let i = 0; i <= 9; i++) setT(33 + i, 13 - i, 'bridge'), setT(34 + i, 13 - i, 'bridge'); // jembatan ke Pulau Pustaka
+for (let x = 37; x <= 39; x++) setT(x, 24, 'dock');                    // titian kayu ke Hutan Bakau
 const THINGS = [
   { id: 'pasar', x: 21, y: 13, w: 3, h: 2, label: 'Pasar Ikan' },
   { id: 'papan', x: 27, y: 21, w: 1, h: 1, label: 'Papan Tugas' },
   { id: 'rumah', x: 15, y: 15, w: 3, h: 2, label: 'Rumahku' },
   { id: 'mercusuar', x: 41, y: 4, w: 1, h: 2, label: 'Mercusuar Pustaka' },
+  { id: 'pos', x: 43, y: 22, w: 1, h: 1, label: 'Pos Pengamatan Bakau' },
 ];
 const thingAt = (x, y) => THINGS.find(t => x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h);
 const tree = (x, y) => at(x, y) === 'grass' && hash(x, y) > 0.86 && !thingAt(x, y) && !thingAt(x, y + 1) && Math.abs(y - 19) > 1 && !(x > 30);
+// Mangroves stand in the shallow water around Hutan Bakau, clear of the boardwalk rows.
+const BAKAU = ISLANDS[2];
+const mangrove = (x, y) => at(x, y) === 'shallow' && isl(x, y, BAKAU.cx, BAKAU.cy, BAKAU.rx, BAKAU.ry) < BAKAU.ring.shallow && Math.abs(y - BAKAU.cy) > 1 && hash(x + 0.4, y) > 0.35;
 const walkable = (x, y) => ['grass', 'sand', 'dock', 'bridge'].includes(at(x, y)) && !thingAt(x, y);
 
 // Bottles wash up on sand: as many as can be read today (due + new).
@@ -124,6 +132,7 @@ const PAL = {
   red: '#d8433a', redDark: '#a5302a', shadeWhite: '#dcd6c8', ice: '#bfe3ef', fishA: '#ff8a65', fishB: '#4fc3f7', fishC: '#ba68c8',
   outline: '#2b2233', hat: '#f2c14e', hatShade: '#c9952e', skin: '#f0b88a', skinShade: '#c98a5e', hair: '#3a2a22',
   shirt: '#2f6fd0', shirtShade: '#22509a', pants: '#3d3f5c', plumage: '#262233', plumageLight: '#46415c', beakShade: '#d99a26',
+  thatch: '#c8a85a', thatchDark: '#9a7e3e',
   paper: '#fff1b8', stone: '#9a96a0', stoneDark: '#6b6775', stoneLight: '#c4c0c9', bottle: '#a6dcef', bottleDark: '#5ea6c6',
 };
 // Blend a colour toward black (to = 0) or white (to = 255) by t.
@@ -418,6 +427,18 @@ const JUKUNG = art(44, 16, (dot, box) => {                                      
   for (let x = 2; x < 42; x++) { const hw = Math.max(1, Math.round(4 * Math.sin(Math.PI * (x - 1) / 41))); box(x, 8 - hw, 1, hw * 2, 'wood'); dot(x, 8 - hw, 'woodDark'); dot(x, 7 + hw, 'woodDark'); }
   box(6, 7, 32, 1, 'red'); box(6, 8, 32, 1, 'white'); box(20, 5, 2, 6, 'rail');    // painted stripe, seat
 });
+// Hutan Bakau: mangrove trees (in the water, so they never block walking) and the observation post.
+const MANGROVE = art(24, 30, (dot, box) => {
+  for (const [x0, x1] of [[4, 10], [8, 12], [16, 12], [20, 14]]) line(dot, x0, 29, x1, 19, 'woodDark'); // stilt roots
+  box(11, 16, 3, 6, 'woodDark');
+  for (const [cx, cy, rx, ry] of [[12, 13, 10, 5], [6, 9, 6, 5], [18, 9, 6, 5], [12, 5, 7, 5]]) ball(dot, cx, cy, rx, ry, LEAF);
+});
+const POST = art(20, 30, (dot, box) => {
+  for (const x of [3, 15]) box(x, 18, 2, 12, 'woodDark');                       // stilts
+  box(1, 16, 18, 2, 'rail'); box(2, 10, 16, 6, 'wall'); box(8, 11, 4, 5, 'rail'); // floor, walls, door
+  for (let y = 2; y < 11; y++) { const hw = Math.round(3 + (y - 2) * 0.9); box(10 - hw, y, hw * 2, 1, y % 2 ? 'thatch' : 'thatchDark'); } // nipah roof
+  box(13, 20, 6, 5, 'paper'); box(15, 21, 2, 3, 'leaf');                         // sign with a leaf
+});
 const DECOR = {
   'kebun-bunga': { at: [[14, 17]], frames: [FLOWER_BED], flat: true },
   lampion: { at: [[11, 18], [11, 20]], frames: [LANTERN] },
@@ -441,7 +462,8 @@ function drawThing(t, px, py, time) {
     blit(BOARD, px - 2 * ART, py - 10 * ART);
     const bird = RANGKONG[time % 3200 < 160 ? 1 : 0];                    // blinks every few seconds
     (time % 9000 > 6000 ? blitFlip : blit)(bird, px + 5 * ART, py - 10 * ART - 12 * ART); // feet on the board's top edge
-  } else if (t.id === 'mercusuar') {
+  } else if (t.id === 'pos') blit(POST, px - 2 * ART, py + TILE - POST.height * ART);
+  else if (t.id === 'mercusuar') {
     const x = px - 2 * ART, y = py - 28 * ART, a = 0.35 + 0.35 * Math.sin(time / 300);
     blit(LIGHTHOUSE, x, y);
     ctx.fillStyle = `rgba(255,250,210,${a})`; ctx.fillRect(x + 7 * ART, y + 6 * ART, 6 * ART, 4 * ART);       // the lamp pulses
@@ -491,6 +513,7 @@ function frame(time) {
   for (let y = y0; y <= y0 + vh / TILE + 2; y++) for (let x = x0 - 1; x <= x0 + vw / TILE + 1; x++) {
     const px = x * TILE - camX, py = y * TILE - camY;
     if (tree(x, y)) sorted.push([(y + 1) * TILE, () => drawTree(px, py, x, y)]);
+    if (mangrove(x, y)) sorted.push([(y + 1) * TILE, () => blit(MANGROVE, px - 4 * ART, py + TILE - MANGROVE.height * ART)]);
   }
   for (const t of THINGS) sorted.push([(t.y + t.h) * TILE, () => drawThing(t, t.x * TILE - camX, t.y * TILE - camY, time)]);
   for (const [bx, by] of bottles) sorted.push([(by + 1) * TILE, () => drawBottle(bx * TILE - camX, by * TILE - camY, time)]);
@@ -502,8 +525,8 @@ function frame(time) {
   }
   sorted.push([me.y + 30, () => drawPlayer(snap(me.x - camX), snap(me.y - camY), time)]);
   sorted.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
-  const dusk = Math.max(0, (minutesToday() - DAILY_MIN * 0.75) / (DAILY_MIN * 0.25));
-  if (dusk > 0) { ctx.fillStyle = `rgba(255,120,40,${Math.min(0.35, dusk * 0.35)})`; ctx.fillRect(0, 0, vw, vh); }
+  const [r, g, b, a] = daylight(); // the light follows the laptop's clock
+  if (a > 0.005) { ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${a})`; ctx.fillRect(0, 0, vw, vh); }
   showHint();
   requestAnimationFrame(frame);
 }
@@ -542,7 +565,6 @@ function showHint() {
   h.style.display = c ? 'block' : 'none'; if (c) h.textContent = c.text;
 }
 function interact() {
-  if (minutesToday() >= DAILY_MIN) return openDusk();
   const c = context(); if (!c) return;
   if (c.do === 'fish') cast();
   else if (c.do === 'bottle') openBottle(c.i);
@@ -550,6 +572,7 @@ function interact() {
   else if (c.do === 'pasar') openMarket();
   else if (c.do === 'papan') openQuests();
   else if (c.do === 'mercusuar' || c.do === 'rumah') openBook();
+  else if (c.do === 'pos') openIpas();
 }
 
 // ── Fishing (math) ─────────────────────────────────────────────
@@ -640,7 +663,7 @@ function ask(ctxQ, done, keepOpen = false) {
   const needsSubmit = multi || q.format === 'pgk_kategori';
   const question = `<p class="stem">${T(q.stem)}</p>${multi ? `<p class="sub">Pilih semua jawaban yang benar, lalu tekan ${kind === 'math' ? 'Tarik' : 'Jawab'}.</p>` : ''}${body}
     <div class="actions">${needsSubmit ? `<button class="btn" id="submit">${kind === 'math' ? 'Tarik!' : 'Jawab'}</button>` : ''}</div><div id="after"></div>`;
-  open(`<h2>${esc(title)}</h2><p class="sub">Baca dengan teliti: jawaban salah −${PENALTY} 🪙</p>` + (passage
+  open(`<h2>${esc(title)}</h2><p class="sub">Baca dengan teliti: jawaban salah −${penaltyFor(q.level)} 🪙</p>` + (passage
     ? `<div class="cols"><div class="passage"><h3>${esc(passage.title)}</h3>${esc(passage.body)}</div><div>${question}</div></div>`
     : question));
 
@@ -671,7 +694,7 @@ function ask(ctxQ, done, keepOpen = false) {
       box.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (q.answer.includes(b.dataset.id)) b.classList.add('right'); else if (answer.has(b.dataset.id)) b.classList.add('wrong'); });
     }
     if (submit) submit.remove();
-    const lost = ok ? 0 : Math.min(PENALTY, state.player.coins); // coins never go below 0
+    const lost = ok ? 0 : Math.min(penaltyFor(q.level), state.player.coins); // coins never go below 0
     state.player.coins -= lost;
     // Snapshot so "Laporkan soal" can undo this answer (a wrong key must not count against him).
     const undo = structuredClone({ q: state.q[ctxQ.unit.id], m: state.mastered, t: state.topics[ctxQ.unit.topicKey], d: dayEntry(state, today) });
@@ -700,7 +723,7 @@ function ask(ctxQ, done, keepOpen = false) {
   }
 }
 
-// ── Market, book, quests, dusk ─────────────────────────────────
+// ── Market, book, quests ─────────────────────────────────
 function openMarket() {
   const bag = state.player.bag, total = bag.reduce((s, f) => s + PRICE[f.tier ?? f.level], 0), rod = state.player.rod;
   const nextRod = RODS[rod];
@@ -778,6 +801,14 @@ function openShop() {
   }; });
 }
 
+// Hutan Bakau: IPAS (Phase 3). Its questions wait for the topic list (PLAN.md §9), so for now the post says what's coming.
+function openIpas() {
+  open(`<h2>Pos Pengamatan Hutan Bakau 🌿</h2><p>Di hutan bakau hidup kepiting, ikan glodok, burung, dan banyak makhluk lain.</p>
+    <p class="sub">Segera hadir: amati makhluk hidup di sini dan jawab soal IPAS untuk mengisi Jurnal Alam.</p>
+    <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
+  box.querySelector('#x').onclick = close;
+}
+
 const questList = () => quests(state, today, passagesLeftToday(state, passages, today) + (state.quest.prog.botol ?? 0));
 function bump(id) {
   if (!loaded) return; // ponytail: quest sizes depend on today's bottles; a catch in the first second of loading isn't counted
@@ -795,12 +826,17 @@ function openQuests() {
     <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
   box.querySelector('#x').onclick = close;
 }
-function openDusk() {
-  const d = dayEntry(state, today);
-  open(`<h2>Senja tiba 🌅</h2><p>Perahu kembali ke pelabuhan. Hari ini kamu menjawab <b>${d.q}</b> soal dan <b>${d.ok}</b> benar.</p>
-    <p class="sub">Petualangan berlanjut besok. Sampai jumpa!</p><div class="actions"><button class="btn alt" id="b">Lihat Buku Tangkapan</button></div>`);
-  box.querySelector('#b').onclick = () => openBook();
+
+// ── Time of day: the island's light follows the laptop's clock (cosmetic; play never stops) ──
+// Key points [hour, r, g, b, alpha] of the tint laid over the world; between them the tint blends smoothly.
+const LIGHT = [[0, 20, 30, 80, 0.32], [5, 20, 30, 80, 0.32], [6.5, 255, 170, 90, 0.12], [9, 255, 255, 255, 0], [15, 255, 255, 255, 0],
+  [17, 255, 140, 50, 0.18], [18.5, 180, 80, 90, 0.22], [19.5, 20, 30, 80, 0.32], [24, 20, 30, 80, 0.32]];
+const hourNow = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+function daylight(h = hourNow()) {
+  const i = LIGHT.findIndex(k => k[0] > h), [h0, ...a] = LIGHT[i - 1], [h1, ...b] = LIGHT[i], t = (h - h0) / (h1 - h0);
+  return a.map((v, j) => v + (b[j] - v) * t);
 }
+const timeOfDay = (h = hourNow()) => (h < 5 ? '🌙 Malam' : h < 11 ? '🌅 Pagi' : h < 15 ? '☀️ Siang' : h < 18 ? '🌇 Sore' : '🌙 Malam');
 
 // ── HUD, toast, time ───────────────────────────────────────────
 const minutesToday = () => dayEntry(state, today).min;
@@ -808,19 +844,17 @@ function hud() {
   document.getElementById('coins').textContent = `🪙 ${state.player.coins}`;
   document.getElementById('bag').textContent = `🎒 ${state.player.bag.length}/${RODS[state.player.rod - 1].bag}`;
   document.getElementById('maps').textContent = `🗺️ ${state.player.maps % MAPS_PER_CHEST}/${MAPS_PER_CHEST}`;
-  document.getElementById('clock').textContent = `⏳ ${Math.floor(minutesToday())} / ${DAILY_MIN} menit`;
+  document.getElementById('clock').textContent = `${timeOfDay()} · ⏳ ${Math.floor(minutesToday())} menit`;
 }
 let toastTimer;
 // icon: our own <img> markup (never text from outside); msg is added as plain text.
 function toast(msg, icon = '') { const t = document.getElementById('toast'); t.innerHTML = icon; t.append(msg); t.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000); hud(); }
-// Count play time every 15 s while the tab is visible and he touched a key in the last 2 minutes.
+// Count play time every 15 s while the tab is visible and he touched a key in the last 2 minutes. There is no daily
+// limit: minutes are only counted for the parent view and the streak.
 setInterval(() => {
   if (document.hidden || Date.now() - lastInput > 120000) return;
-  const d = dayEntry(state, today), before = d.min;
-  d.min += 0.25; save();
-  if (before < DAILY_MIN && d.min >= DAILY_MIN && !overlay.classList.contains('open')) openDusk();
+  dayEntry(state, today).min += 0.25; save();
 }, 15000);
 setInterval(hud, 1000);
 hud();
 requestAnimationFrame(frame);
-if (minutesToday() >= DAILY_MIN) openDusk();
