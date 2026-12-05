@@ -413,3 +413,9 @@ After the exam (8 Apr), stop development. The site keeps working with no upkeep.
 | Screens at 125% or 150% scaling: an art pixel can't be 2.5 screen pixels | Each art pixel is rounded to a whole number of screen pixels, so the world shows slightly larger or smaller on those screens. It stays sharp, with no blurry or uneven pixels. |
 | The art competes with Phase 2 for time | Each art step is independent and optional; exam-critical work goes first from 4 Jan. |
 | Small characters can be hard to read | 16 × 24 sprites with strong outlines and a contrasting hat colour; checked at the checkpoint on his real laptop. |
+
+## 8. Coins, species and the shop (decided 5 Dec 2026)
+
+- **Wrong answers cost 5 coins** (math and Bahasa), shown on every question ("jawaban salah −5 🪙") and in the result. Coins never go below 0. "Laporkan soal" gives the coins back. Reason: he answers carelessly; 5 coins equals a common fish, so guessing earns nothing.
+- **Species (`docs/js/species.js`)**: 200 Indonesian sea creatures in one table, not tied to math topics. Rarity follows difficulty: level-1 question → Biasa (102), level-2 → Langka (76) with a 1-in-10 chance of Sangat langka (22), level-3 → Sangat langka. Sale price by rarity: 5 / 12 / 25. Protected species are left out on purpose. The first nine fish keep their old ids, and old gold counts fold into them. Add a species with one row.
+- **Shop (in Pasar Ikan)**: caping and kaos colours (30–120 coins; bought clothes can be switched freely) and six island décor pieces (60–500 coins) that stay on the island and never block walking. Add an item with one row in `SHOP` (and `DECOR` for décor).

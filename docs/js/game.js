@@ -1,6 +1,7 @@
 // Nusa Kail — the game (PLAN.md §2). World + fishing/bottle/market loops; questions ARE the actions.
 import { newState, newSession, record, pickMath, pickPassage, passagesLeftToday, quests, dayEntry, localDate } from './srs.js';
-import { TEMPLATES, generate } from './math.js';
+import { TEMPLATES, generate, TOPIC_NAMES } from './math.js';
+import { SPECIES, SPECIES_BY_ID, TIER_NAMES, pickSpecies, pixels } from './species.js';
 import { loadPassages } from './bank.js';
 
 const SAVE_KEY = 'nusakail-v1';
@@ -13,12 +14,9 @@ const RODS = [
   { name: 'Joran Rotan', bag: 20, bite: [1500, 3000], cost: 150 },
   { name: 'Joran Karbon', bag: 30, bite: [900, 2000], cost: 400 },
 ];
-const FISH = {
-  pecahan_senilai: ['Ikan Kembar', '#ff8a65'], banding_pecahan: ['Kakap Timbang', '#e57373'], bentuk_pecahan: ['Belut Persen', '#9575cd'],
-  operasi_cacah: ['Tongkol Hitung', '#4fc3f7'], operasi_pecahan: ['Pari Pecahan', '#4db6ac'], kpk_fpb: ['Kepiting Kelipatan', '#f06292'],
-  konversi_panjang: ['Ikan Pita Meter', '#aed581'], konversi_berat: ['Kerapu Kilo', '#a1887f'], konversi_waktu: ['Udang Jam', '#ffb74d'],
-};
-const PRICE = [0, 5, 12, 25];
+const PRICE = [0, 5, 12, 25];  // sale price by rarity tier (old saves: by question level, the same numbers)
+// A wrong answer costs coins, so reading carefully pays off. Never below 0. Same as a common fish's price.
+const PENALTY = 5;
 const MAPS_PER_CHEST = 8;
 
 // ── Save / load ────────────────────────────────────────────────
@@ -27,6 +25,8 @@ const state = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s?.v === 1) return { ...newState(), ...s, player: { ...newState().player, ...s.player } }; } catch { /* new game */ }
   return newState();
 })();
+// Older saves counted gold catches as '<id>+'. Species have no gold version now, so they fold into the species.
+for (const k of Object.keys(state.player.book)) if (k.endsWith('+')) { const id = k.slice(0, -1); state.player.book[id] = (state.player.book[id] ?? 0) + state.player.book[k]; delete state.player.book[k]; }
 const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify(state));
 navigator.storage?.persist?.();
 const session = newSession();
@@ -126,6 +126,8 @@ const PAL = {
   shirt: '#2f6fd0', shirtShade: '#22509a', pants: '#3d3f5c', plumage: '#262233', plumageLight: '#46415c', beakShade: '#d99a26',
   paper: '#fff1b8', stone: '#9a96a0', stoneDark: '#6b6775', stoneLight: '#c4c0c9', bottle: '#a6dcef', bottleDark: '#5ea6c6',
 };
+// Blend a colour toward black (to = 0) or white (to = 255) by t.
+const mix = (hex, to, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t) + to * t).toString(16).padStart(2, '0')).join('');
 // A sprite is rows of characters; `key` maps each character to a palette name ('.' = transparent).
 // ponytail: returns a canvas; a PNG sprite (Image) can replace any one later, since drawImage takes both.
 function sprite(rows, key) {
@@ -161,7 +163,7 @@ function onBridge(qx, qy) {
 // art(w, h, fn): a w×h art-pixel canvas; fn gets dot(x, y, colour) and box(x, y, w, h, colour).
 function art(w, h, fn) {
   const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = c.getContext('2d');
-  const box = (x, y, bw, bh, p) => { g.fillStyle = PAL[p]; g.fillRect(x, y, bw, bh); };
+  const box = (x, y, bw, bh, p) => { g.fillStyle = PAL[p] ?? p; g.fillRect(x, y, bw, bh); };
   fn((x, y, p) => box(x, y, 1, 1, p), box);
   return c;
 }
@@ -343,16 +345,87 @@ const LEGS_FRONT = [['...osso..osso...', '...offo..offo...', '...oooo..oooo...']
 const LEGS_SIDE = [['.....osssso.....', '.....offfffo....', '.....ooooooo....'],
   ['....osso.osso...', '...offo...offo..', '...ooo.....ooo..'],
   ['....oSSo.osso...', '...offo...offo..', '...ooo.....ooo..']];
-const kid = (body, legs) => sprite([...body, ...legs], KID);
-const WALK = { down: LEGS_FRONT.map(l => kid(FRONT, l)), up: LEGS_FRONT.map(l => kid(BACK, l)), right: LEGS_SIDE.map(l => kid(SIDE, l)) };
 const STEP = [0, 1, 0, 2]; // stand, step, stand, other step
 // Fishing poses face right (24 px wide for the rod) and are mirrored, since he always fishes to his left.
 const line = (dot, x0, y0, x1, y1, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) dot(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), c); };
 const ROD_TIP = { wait: [23, 9], bite: [19, 0] };
-const FISHING = Object.fromEntries(Object.entries(ROD_TIP).map(([k, [tx, ty]]) => [k, art(24, 24, dot => {
-  [...SIDE_FISH, ...LEGS_SIDE[0]].forEach((row, y) => [...row].forEach((ch, x) => { if (KID[ch]) dot(x, y, KID[ch]); }));
-  line(dot, 14, 15, tx, ty, 'palmTrunk');
-})]));
+// The shop (in Pasar Ikan). Hats and shirts change how he looks; décor appears on the island (DECOR). Cost 0 = his from the start.
+const SHOP = [
+  { id: 'caping-bambu', kind: 'hat', name: 'Caping Bambu', cost: 0, colour: '#f2c14e', shade: '#c9952e' },
+  { id: 'caping-merah', kind: 'hat', name: 'Caping Merah', cost: 30, colour: '#d8433a' },
+  { id: 'caping-biru', kind: 'hat', name: 'Caping Biru', cost: 30, colour: '#3f7fd6' },
+  { id: 'caping-hijau', kind: 'hat', name: 'Caping Hijau', cost: 30, colour: '#5aa83c' },
+  { id: 'caping-putih', kind: 'hat', name: 'Caping Putih', cost: 60, colour: '#f4f1e8' },
+  { id: 'caping-ungu', kind: 'hat', name: 'Caping Ungu', cost: 90, colour: '#8a5ad0' },
+  { id: 'kaos-biru', kind: 'shirt', name: 'Kaos Biru', cost: 0, colour: '#2f6fd0', shade: '#22509a' },
+  { id: 'kaos-merah', kind: 'shirt', name: 'Kaos Merah', cost: 40, colour: '#d8433a' },
+  { id: 'kaos-hijau', kind: 'shirt', name: 'Kaos Hijau', cost: 40, colour: '#3f9a4a' },
+  { id: 'kaos-oranye', kind: 'shirt', name: 'Kaos Oranye', cost: 40, colour: '#f08a24' },
+  { id: 'kaos-putih', kind: 'shirt', name: 'Kaos Putih', cost: 60, colour: '#ecebe4' },
+  { id: 'kaos-ungu', kind: 'shirt', name: 'Kaos Ungu', cost: 90, colour: '#7a4fd0' },
+  { id: 'kaos-hitam', kind: 'shirt', name: 'Kaos Hitam', cost: 120, colour: '#3a3b44' },
+  { id: 'kebun-bunga', kind: 'decor', name: 'Kebun Bunga', cost: 60, where: 'di depan Rumahku' },
+  { id: 'lampion', kind: 'decor', name: 'Lampion Dermaga', cost: 90, where: 'di pangkal dermaga' },
+  { id: 'bendera', kind: 'decor', name: 'Bendera Merah Putih', cost: 120, where: 'di tengah pulau' },
+  { id: 'payung', kind: 'decor', name: 'Payung Pantai', cost: 160, where: 'di pantai barat' },
+  { id: 'api-unggun', kind: 'decor', name: 'Api Unggun', cost: 300, where: 'di pantai barat daya' },
+  { id: 'jukung', kind: 'decor', name: 'Perahu Jukung', cost: 500, where: 'tertambat di dermaga' },
+];
+let WALK, FISHING;
+// Dress him in the hat and shirt he picked: rebuilds his sprites (at start and when he changes clothes).
+function dressKid() {
+  const item = (id, dflt) => SHOP.find(i => i.id === id) ?? SHOP.find(i => i.id === dflt);
+  const hat = item(state.player.outfit?.hat, 'caping-bambu'), shirt = item(state.player.outfit?.shirt, 'kaos-biru');
+  const key = { ...KID, h: hat.colour, H: hat.shade ?? mix(hat.colour, 0, 0.2), c: shirt.colour, C: shirt.shade ?? mix(shirt.colour, 0, 0.28) };
+  const kid = (body, legs) => sprite([...body, ...legs], key);
+  WALK = { down: LEGS_FRONT.map(l => kid(FRONT, l)), up: LEGS_FRONT.map(l => kid(BACK, l)), right: LEGS_SIDE.map(l => kid(SIDE, l)) };
+  FISHING = Object.fromEntries(Object.entries(ROD_TIP).map(([k, [tx, ty]]) => [k, art(24, 24, dot => {
+    [...SIDE_FISH, ...LEGS_SIDE[0]].forEach((row, y) => [...row].forEach((ch, x) => { if (key[ch]) dot(x, y, PAL[key[ch]] ?? key[ch]); }));
+    line(dot, 14, 15, tx, ty, 'palmTrunk');
+  })]));
+}
+dressKid();
+
+// Island décor from the shop. `at` = the tiles each piece stands on; nothing here blocks walking, and none of it
+// sits where bottles, the chest or the float can land. `flat` pieces lie on the ground, so he walks over them.
+const FLOWER_BED = art(28, 10, (dot, box) => {
+  box(0, 2, 28, 8, 'rail'); box(1, 3, 26, 6, 'woodDark');                      // low wooden edge, dark soil
+  for (let x = 2; x < 26; x += 3) { box(x, 6, 1, 2, 'leaf'); dot(x + 1, 7, 'leafLight'); box(x, 3 + (x % 2), 2, 2, ['pink', 'yellow', 'white', 'red'][(x / 3 | 0) % 4]); }
+});
+const LANTERN = art(8, 24, (dot, box) => {
+  box(3, 7, 2, 17, 'woodDark'); box(2, 23, 4, 1, 'rail');                       // post
+  box(1, 1, 6, 6, 'red'); box(1, 0, 6, 1, 'redDark'); box(1, 6, 6, 1, 'redDark'); box(3, 2, 2, 3, 'yellow'); // lantern
+});
+const FLAG = [0, 1].map(k => art(14, 40, (dot, box) => {                        // waves in two frames
+  box(1, 0, 2, 40, 'stoneLight'); box(1, 0, 2, 1, 'yellow'); box(0, 38, 4, 2, 'stoneDark');
+  for (let x = 3; x < 13; x++) { const w = (x + k * 2) % 4 < 2 ? 0 : 1; box(x, 2 + w, 1, 3, 'red'); box(x, 5 + w, 1, 3, 'white'); }
+}));
+const UMBRELLA = art(28, 30, (dot, box) => {
+  box(4, 24, 20, 6, 'fishB'); for (let x = 4; x < 24; x += 4) box(x, 24, 2, 6, 'white'); // beach towel
+  box(13, 6, 2, 22, 'woodDark');                                                  // pole
+  for (let y = 0; y < 9; y++) { const hw = Math.round(3 + y * 1.4); for (let x = 14 - hw; x < 14 + hw; x++) dot(x, y, Math.floor((x + 6) / 4) % 2 ? 'white' : 'red'); }
+  box(0, 8, 28, 1, 'redDark');
+});
+const FIRE = [0, 1].map(k => art(16, 16, (dot, box) => {                       // flickers in two frames
+  for (const [x, y] of [[1, 12], [4, 14], [8, 14], [12, 14], [14, 12], [1, 9], [14, 9]]) box(x, y, 2, 2, 'stone');
+  box(3, 11, 10, 2, 'woodDark'); box(5, 9, 6, 2, 'wood');                          // logs
+  for (const [x, y, w, h] of k ? [[6, 2, 2, 7], [8, 4, 2, 5], [5, 5, 1, 4], [10, 6, 1, 3]] : [[7, 3, 2, 6], [5, 5, 2, 4], [9, 4, 1, 5], [10, 7, 1, 2]]) box(x, y, w, h, 'fishA');
+  box(7, 7, 2, 3, 'yellow');
+}));
+const JUKUNG = art(44, 16, (dot, box) => {                                       // outrigger canoe, seen from above
+  box(4, 1, 36, 1, 'palmTrunk'); box(4, 14, 36, 1, 'palmTrunk');                   // bamboo floats
+  for (const x of [10, 32]) box(x, 1, 1, 14, 'woodDark');                         // cross poles
+  for (let x = 2; x < 42; x++) { const hw = Math.max(1, Math.round(4 * Math.sin(Math.PI * (x - 1) / 41))); box(x, 8 - hw, 1, hw * 2, 'wood'); dot(x, 8 - hw, 'woodDark'); dot(x, 7 + hw, 'woodDark'); }
+  box(6, 7, 32, 1, 'red'); box(6, 8, 32, 1, 'white'); box(20, 5, 2, 6, 'rail');    // painted stripe, seat
+});
+const DECOR = {
+  'kebun-bunga': { at: [[14, 17]], frames: [FLOWER_BED], flat: true },
+  lampion: { at: [[11, 18], [11, 20]], frames: [LANTERN] },
+  bendera: { at: [[24, 18]], frames: FLAG },
+  payung: { at: [[10, 22]], frames: [UMBRELLA] },
+  'api-unggun': { at: [[12, 24]], frames: FIRE },
+  jukung: { at: [[4, 20]], frames: [JUKUNG], flat: true },
+};
 const BOBBER = sprite(['.oo.', 'orro', 'owwo', '.oo.'], { o: 'outline', r: 'red', w: 'white' });
 // Rangkong, the hornbill guide: perches on the quest board, blinks, and now and then looks the other way.
 const BIRD = ['.........oooo.....', '........orrrrooo..', '.......okkorryyyo.', '......okkwkkoyyyyo', '......okkkkkoYyyyo', '.....okkkkkkkoYYo.',
@@ -422,6 +495,11 @@ function frame(time) {
   for (const t of THINGS) sorted.push([(t.y + t.h) * TILE, () => drawThing(t, t.x * TILE - camX, t.y * TILE - camY, time)]);
   for (const [bx, by] of bottles) sorted.push([(by + 1) * TILE, () => drawBottle(bx * TILE - camX, by * TILE - camY, time)]);
   if (state.player.chest) { const [cx, cy] = state.player.chest; sorted.push([(cy + 1) * TILE, () => drawChest(cx * TILE - camX, cy * TILE - camY)]); }
+  for (const id of state.player.owned) { // island décor he bought
+    const d = DECOR[id]; if (!d) continue;
+    const img = d.frames[Math.floor(time / 400) % d.frames.length];
+    for (const [x, y] of d.at) sorted.push([(y + (d.flat ? 0 : 1)) * TILE, () => blit(img, x * TILE + Math.round(8 - img.width / 2) * ART - camX, (y + 1) * TILE - img.height * ART - camY)]);
+  }
   sorted.push([me.y + 30, () => drawPlayer(snap(me.x - camX), snap(me.y - camY), time)]);
   sorted.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
   const dusk = Math.max(0, (minutesToday() - DAILY_MIN * 0.75) / (DAILY_MIN * 0.25));
@@ -498,12 +576,11 @@ function reel() {
   ask({ q, unit: pick.unit, mode: pick.mode, due: pick.due, kind: 'math', title: 'Ikan menggigit! Jawab untuk menariknya.' }, ok => {
     fishing = null;
     if (!ok) return;
-    const [name] = FISH[q.topic]; const gold = q.level >= 2;
-    state.player.bag.push({ topic: q.topic, level: q.level });
-    const key = q.topic + (gold ? '+' : '');
-    state.player.book[key] = (state.player.book[key] ?? 0) + 1;
-    bump('ikan');
-    toast(`Kamu menangkap ${name}${gold ? ' Emas' : ''}! 🎣`, fishImg(q.topic, gold, 2));
+    const sp = pickSpecies(q.level), isNew = !state.player.book[sp.id]; // harder question → rarer species
+    state.player.bag.push({ species: sp.id, tier: sp.tier });
+    state.player.book[sp.id] = (state.player.book[sp.id] ?? 0) + 1;
+    bump('ikan'); save();
+    toast(`${isNew ? 'Spesies baru! ' : ''}Kamu menangkap ${sp.name} (${TIER_NAMES[sp.tier]})! 🎣`, fishImg(sp.id, 2));
   });
 }
 
@@ -563,7 +640,7 @@ function ask(ctxQ, done, keepOpen = false) {
   const needsSubmit = multi || q.format === 'pgk_kategori';
   const question = `<p class="stem">${T(q.stem)}</p>${multi ? `<p class="sub">Pilih semua jawaban yang benar, lalu tekan ${kind === 'math' ? 'Tarik' : 'Jawab'}.</p>` : ''}${body}
     <div class="actions">${needsSubmit ? `<button class="btn" id="submit">${kind === 'math' ? 'Tarik!' : 'Jawab'}</button>` : ''}</div><div id="after"></div>`;
-  open(`<h2>${esc(title)}</h2>` + (passage
+  open(`<h2>${esc(title)}</h2><p class="sub">Baca dengan teliti: jawaban salah −${PENALTY} 🪙</p>` + (passage
     ? `<div class="cols"><div class="passage"><h3>${esc(passage.title)}</h3>${esc(passage.body)}</div><div>${question}</div></div>`
     : question));
 
@@ -594,6 +671,8 @@ function ask(ctxQ, done, keepOpen = false) {
       box.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (q.answer.includes(b.dataset.id)) b.classList.add('right'); else if (answer.has(b.dataset.id)) b.classList.add('wrong'); });
     }
     if (submit) submit.remove();
+    const lost = ok ? 0 : Math.min(PENALTY, state.player.coins); // coins never go below 0
+    state.player.coins -= lost;
     // Snapshot so "Laporkan soal" can undo this answer (a wrong key must not count against him).
     const undo = structuredClone({ q: state.q[ctxQ.unit.id], m: state.mastered, t: state.topics[ctxQ.unit.topicKey], d: dayEntry(state, today) });
     record(state, ctxQ.unit, ok, today, ctxQ.mode);
@@ -601,15 +680,17 @@ function ask(ctxQ, done, keepOpen = false) {
     session.recent = [ctxQ.unit.id, ...session.recent].slice(0, 3);
     if (!ok && ctxQ.mode !== 'retry') session.retry.push({ kind, unit: ctxQ.unit, passage, at: session.count });
     save();
-    box.querySelector('#after').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? (kind === 'math' ? 'Dapat! 🎣' : 'Benar! 🗺️') : (kind === 'math' ? 'Yah, ikannya lepas…' : 'Belum tepat.')}</b>
+    box.querySelector('#after').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? (kind === 'math' ? 'Dapat! 🎣' : 'Benar! 🗺️') : (kind === 'math' ? 'Yah, ikannya lepas…' : 'Belum tepat.')}${lost ? ` −${lost} 🪙` : ''}</b>
       <div>${T(q.explanation)}</div></div>
       <div class="actions"><button class="btn" id="next">Lanjut</button><button class="link" id="flag">Laporkan soal ini salah</button></div>`;
+    hud();
     box.querySelector('#next').focus();
     box.querySelector('#next').onclick = () => { if (!keepOpen) close(); done(ok); };
     box.querySelector('#flag').onclick = () => {
       if (undo.q) state.q[ctxQ.unit.id] = undo.q; else delete state.q[ctxQ.unit.id];
       state.mastered = undo.m; state.topics[ctxQ.unit.topicKey] = undo.t;
       Object.assign(dayEntry(state, today), undo.d);
+      state.player.coins += lost; // a faulty question must not cost him coins
       state.flags.push(ctxQ.unit.id);
       (state.flagLog ??= []).push({ id: ctxQ.unit.id, stem: q.stem, d: today });
       session.retry = session.retry.filter(r => r.unit.id !== ctxQ.unit.id);
@@ -621,92 +702,80 @@ function ask(ctxQ, done, keepOpen = false) {
 
 // ── Market, book, quests, dusk ─────────────────────────────────
 function openMarket() {
-  const bag = state.player.bag, total = bag.reduce((s, f) => s + PRICE[f.level], 0), rod = state.player.rod;
+  const bag = state.player.bag, total = bag.reduce((s, f) => s + PRICE[f.tier ?? f.level], 0), rod = state.player.rod;
   const nextRod = RODS[rod];
   open(`<h2>Pasar Ikan</h2><p class="sub">Tasmu berisi ${bag.length} ikan.</p>
     <div class="row"><span>Jual semua ikan</span><button class="btn" id="sell" ${bag.length ? '' : 'disabled'}>Jual · ${total} 🪙</button></div>
     <div class="row"><span>Joranmu: <b>${RODS[rod - 1].name}</b> (tas ${RODS[rod - 1].bag} ikan)</span>
       ${nextRod ? `<button class="btn alt" id="buy" ${state.player.coins >= nextRod.cost ? '' : 'disabled'}>Beli ${nextRod.name} · ${nextRod.cost} 🪙</button>` : '<span>Joran terbaik! ⭐</span>'}</div>
     ${nextRod ? `<p class="sub">${nextRod.name}: tas ${nextRod.bag} ikan dan ikan lebih cepat menggigit.</p>` : ''}
+    <div class="row"><span>Toko: caping, kaos dan hiasan pulau</span><button class="btn alt" id="shop">Buka Toko 🛍️</button></div>
     <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
   box.querySelector('#x').onclick = close;
+  box.querySelector('#shop').onclick = openShop;
   const sell = box.querySelector('#sell');
   if (sell) sell.onclick = () => { state.player.coins += total; state.player.bag = []; bump('jual'); save(); close(); toast(`Terjual! +${total} 🪙`); };
   const buy = box.querySelector('#buy');
   if (buy) buy.onclick = () => { state.player.coins -= nextRod.cost; state.player.rod++; save(); close(); toast(`Kamu membeli ${nextRod.name}! 🎣`); };
 }
 
-// Fish sprites for the book and the catch pop-up (step A5). Each species is a shape; tones b/d/l (body, back,
-// belly) take the species' colour, or gold for a gold catch, and a 1-px outline is added around the shape.
-const mix = (hex, to, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t) + to * t).toString(16).padStart(2, '0')).join('');
-function fishBody(x, y, cx, cy, rx, ry, fork) { // an ellipse facing left, eye near the front, tail at the back
-  const nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry;
-  if (nx * nx + ny * ny <= 1) return x === Math.round(cx - rx * 0.55) && y === Math.round(cy - ry * 0.3) ? 'e' : ny < -0.35 ? 'd' : ny > 0.4 ? 'l' : 'b';
-  const tx = x - (cx + rx - 1), dy = Math.abs(y + 0.5 - cy);
-  return tx >= 0 && tx < 5 && dy < 1 + tx * (fork ? 0.9 : 0.6) && !(fork && tx > 2 && dy < tx - 2) ? 'd' : null;
-}
-const FISH_SHAPE = {
-  pecahan_senilai: (x, y) => { const t = fishBody(x, y, 10, 7, 7, 5); return t && t !== 'e' && x === 10 ? 'l' : t; }, // two equal halves
-  banding_pecahan: (x, y) => fishBody(x, y, 10, 7.5, 8, 4.5) ?? (y === 2 && x >= 6 && x <= 14 && x % 2 === 0 ? 'd' : null), // spiny fin
-  bentuk_pecahan: (x, y) => { // eel
-    if (x < 2 || x > 21) return null;
-    const c = 7 + Math.round(Math.sin(x / 2.5) * 2), d = Math.abs(y - c);
-    if (d > (x < 5 ? 2 : x > 18 ? 0.5 : 1.5)) return null;
-    return x === 3 && y === c - 1 ? 'e' : x % 4 === 0 && d === 0 ? 'd' : y < c ? 'b' : 'l';
-  },
-  operasi_cacah: (x, y) => fishBody(x, y, 10, 7, 9, 4, true) ?? (y === 2 && x >= 12 && x <= 16 && x % 2 === 0 ? 'd' : null), // tuna
-  operasi_pecahan: (x, y) => { // ray, seen from above
-    const nx = Math.abs(x + 0.5 - 10) / 8, ny = Math.abs(y + 0.5 - 7) / 6;
-    if (nx + ny <= 1) return (x === 8 || x === 12) && y === 5 ? 'e' : (x + y) % 5 === 0 ? 'l' : ny > 0.5 ? 'd' : 'b';
-    return x >= 18 && x <= 22 && y === 7 ? 'd' : null;
-  },
-  kpk_fpb: (x, y) => { // crab
-    if (((x + 0.5 - 12) / 6) ** 2 + ((y + 0.5 - 8) / 3.5) ** 2 <= 1) return y < 8 ? 'b' : 'd';
-    if ((x === 10 || x === 14) && (y === 3 || y === 4)) return y === 3 ? 'e' : 'd';            // eyes on stalks
-    if ([4, 20].some(c => (x + 0.5 - c) ** 2 + (y + 0.5 - 5) ** 2 <= 5) && !((x === 4 || x === 19) && y === 3)) return 'b'; // claws
-    return y >= 9 && y <= 12 && [3, 5].some(k => Math.abs(x - 12) === k + y - 9) ? 'd' : null; // legs
-  },
-  konversi_panjang: (x, y) => { // ribbonfish with ruler ticks
-    if (x < 1 || x > 22) return null;
-    const half = x < 4 ? (x - 1) * 0.7 + 0.5 : x > 16 ? (22 - x) * 0.4 : 2.2, d = Math.abs(y + 0.5 - 7);
-    if (d > half) return null;
-    return x === 3 && y === 6 ? 'e' : y === Math.ceil(6.5 - half) && x % 2 === 0 && x > 4 ? 'd' : y >= 7 ? 'l' : 'b';
-  },
-  konversi_berat: (x, y) => { const t = fishBody(x, y, 10, 7, 8, 5.5); return (t === 'b' || t === 'l') && hash(x * 3, y * 7) > 0.8 ? 'd' : t; }, // spotted grouper
-  konversi_waktu: (x, y) => { // shrimp, curled
-    const a = Math.atan2(y + 0.5 - 6, x + 0.5 - 12), r = Math.hypot(y + 0.5 - 6, x + 0.5 - 12);
-    if (a >= 0 && r >= 2.5 && r <= 5.5) return x === 7 && y === 6 ? 'e' : Math.floor(a * 3) % 2 ? 'b' : 'l';
-    if (x >= 17 && x <= 19 && y >= 3 && y <= 6 && x - 17 >= 6 - y - 1) return 'd';            // tail fan
-    return x >= 2 && x <= 6 && y === x - 1 ? 'd' : null;                                    // feelers
-  },
-};
-const GOLD = { b: '#f2c14e', d: '#c9952e', l: '#fff1b8' };
+// Fish sprites for the book and the catch pop-up. Shapes and colours come from species.js.
 const fishArt = {};
-// <img> markup for a species, scaled up `k` times with crisp pixels. Built once per species and colour.
-function fishImg(topic, gold, k = 3) {
-  const id = topic + (gold ? '+' : '');
-  if (!fishArt[id]) {
-    const c = FISH[topic][1], tones = gold ? GOLD : { b: c, d: mix(c, 0, 0.3), l: mix(c, 255, 0.35) };
-    const at = (x, y) => (x < 0 || y < 0 || x >= 24 || y >= 14 ? null : FISH_SHAPE[topic](x, y));
-    const rows = Array.from({ length: 14 }, (_, y) => Array.from({ length: 24 }, (_, x) =>
-      at(x, y) ?? ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => at(x + dx, y + dy)) ? 'o' : '.')).join(''));
-    fishArt[id] = sprite(rows, { o: 'outline', e: 'outline', ...tones }).toDataURL();
+// <img> markup for a species, scaled up `k` times with crisp pixels; `hidden` = a grey shape for one not caught yet.
+function fishImg(id, k = 3, hidden = false) {
+  const key = id + (hidden ? '?' : '');
+  if (!fishArt[key]) {
+    const sp = SPECIES_BY_ID[id], c = sp.colour, g = '#a9b0bb';
+    const tones = hidden ? { b: g, d: g, l: g, a: g, e: g } : { b: c, d: mix(c, 0, 0.3), l: mix(c, 255, 0.35), a: sp.accent || mix(c, 0, 0.45), e: 'outline' };
+    fishArt[key] = sprite(pixels(sp), { o: 'outline', ...tones }).toDataURL();
   }
-  return `<img class="fish" src="${fishArt[id]}" width="${24 * k}" height="${14 * k}" alt="">`;
+  return `<img class="fish" src="${fishArt[key]}" width="${24 * k}" height="${14 * k}" alt="">`;
 }
-function openBook() {
+function openBook(tier = 1) {
+  const book = state.player.book, caught = sp => (book[sp.id] ?? 0) > 0, inTier = t => SPECIES.filter(sp => sp.tier === t);
   const mastered = topic => TEMPLATES.filter(t => t.topic === topic && state.mastered.includes(t.id)).length;
   const total = topic => TEMPLATES.filter(t => t.topic === topic).length;
   const read = passages.filter(p => p.items.some(i => state.q[i.id] || state.mastered.includes(i.id))).length;
-  open(`<h2>Buku Tangkapan</h2><p class="sub">Setiap jenis ikan adalah satu topik. Ikan Emas muncul dari soal yang lebih sulit.</p>
-    <div class="grid">${Object.entries(FISH).map(([topic, [name]]) => {
-      const n = state.player.book[topic] ?? 0, g = state.player.book[topic + '+'] ?? 0;
-      return `<div class="card ${n + g ? '' : 'dim'}">${fishImg(topic, g > 0)}<div><b>${name}</b></div><div class="sub">${n + g ? `${n} biasa · ${g} emas` : 'Belum tertangkap'}</div>
-        <div class="bar" title="Dikuasai"><i style="width:${(100 * mastered(topic)) / total(topic)}%"></i></div></div>`;
-    }).join('')}</div>
+  open(`<h2>Buku Tangkapan</h2><p class="sub">Soal yang lebih sulit memberi ikan yang lebih langka.</p>
+    <div class="tabs">${[1, 2, 3].map(t => `<button class="tab ${t === tier ? 'on' : ''}" data-t="${t}">${TIER_NAMES[t]} · ${inTier(t).filter(caught).length}/${inTier(t).length}</button>`).join('')}</div>
+    <div class="grid">${inTier(tier).map(sp => caught(sp)
+      ? `<div class="card">${fishImg(sp.id)}<div><b>${sp.name}</b></div><div class="sub">${book[sp.id]}× tertangkap</div></div>`
+      : `<div class="card dim">${fishImg(sp.id, 3, true)}<div><b>???</b></div></div>`).join('')}</div>
+    <h3>Penguasaan topik matematika</h3>
+    ${Object.entries(TOPIC_NAMES).map(([t, name]) => `<div class="row"><span>${name}</span><div class="bar" style="width:140px" title="Dikuasai"><i style="width:${(100 * mastered(t)) / total(t)}%"></i></div></div>`).join('')}
     <p class="sub" style="margin-top:14px">📜 Kisah yang sudah dibaca: <b>${read}</b> · 🗺️ Potongan peta: <b>${state.player.maps}</b></p>
     <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
+  box.querySelectorAll('.tab').forEach(b => { b.onclick = () => openBook(Number(b.dataset.t)); });
   box.querySelector('#x').onclick = close;
+}
+
+// The shop: spend coins on clothes (he picks what to wear) and island décor (stays on the island for good).
+function openShop() {
+  const p = state.player, has = i => i.cost === 0 || p.owned.includes(i.id);
+  const buyBtn = i => `<button class="btn" data-buy="${i.id}" ${p.coins >= i.cost ? '' : 'disabled'}>Beli · ${i.cost} 🪙</button>`;
+  const row = i => {
+    const pic = i.kind === 'decor' ? `<img class="fish" src="${DECOR[i.id].frames[0].toDataURL()}" width="${DECOR[i.id].frames[0].width * 2}" alt="">` : `<i class="swatch" style="background:${i.colour}"></i>`;
+    const act = i.kind === 'decor' ? (has(i) ? '<span>Terpasang ✓</span>' : buyBtn(i))
+      : p.outfit[i.kind] === i.id ? '<span>Dipakai ✓</span>' : has(i) ? `<button class="btn alt" data-wear="${i.id}">Pakai</button>` : buyBtn(i);
+    return `<div class="row"><span>${pic}${i.name}${i.where ? ` <span class="sub">(${i.where})</span>` : ''}</span>${act}</div>`;
+  };
+  const list = kind => SHOP.filter(i => i.kind === kind).map(row).join('');
+  open(`<h2>Toko Pulau 🛍️</h2><p class="sub">Koinmu: <b>${p.coins} 🪙</b>. Barang yang sudah dibeli tetap milikmu.</p>
+    <h3>Caping</h3>${list('hat')}<h3>Kaos</h3>${list('shirt')}<h3>Hiasan pulau</h3>${list('decor')}
+    <div class="actions"><button class="btn alt" id="back">Kembali ke pasar</button><button class="btn alt" id="x">Tutup</button></div>`);
+  box.querySelector('#x').onclick = close;
+  box.querySelector('#back').onclick = openMarket;
+  box.querySelectorAll('[data-buy]').forEach(b => { b.onclick = () => {
+    const i = SHOP.find(x => x.id === b.dataset.buy);
+    if (p.coins < i.cost) return;
+    p.coins -= i.cost; p.owned.push(i.id);
+    if (i.kind !== 'decor') { p.outfit[i.kind] = i.id; dressKid(); }
+    save(); openShop(); toast(i.kind === 'decor' ? `${i.name} dipasang ${i.where}! ✨` : `Kamu memakai ${i.name}! ✨`);
+  }; });
+  box.querySelectorAll('[data-wear]').forEach(b => { b.onclick = () => {
+    const i = SHOP.find(x => x.id === b.dataset.wear);
+    p.outfit[i.kind] = i.id; dressKid(); save(); openShop();
+  }; });
 }
 
 const questList = () => quests(state, today, passagesLeftToday(state, passages, today) + (state.quest.prog.botol ?? 0));
@@ -730,7 +799,7 @@ function openDusk() {
   const d = dayEntry(state, today);
   open(`<h2>Senja tiba 🌅</h2><p>Perahu kembali ke pelabuhan. Hari ini kamu menjawab <b>${d.q}</b> soal dan <b>${d.ok}</b> benar.</p>
     <p class="sub">Petualangan berlanjut besok. Sampai jumpa!</p><div class="actions"><button class="btn alt" id="b">Lihat Buku Tangkapan</button></div>`);
-  box.querySelector('#b').onclick = openBook;
+  box.querySelector('#b').onclick = () => openBook();
 }
 
 // ── HUD, toast, time ───────────────────────────────────────────

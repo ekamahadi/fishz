@@ -15,7 +15,7 @@ export const newState = () => ({
   mastered: [],     // retired ids
   topics: {},       // 'subject/topic' → { recent: [0|1…], mix: [L1, L2, L3], n, ok }
   newPassages: { d: '', n: 0 },
-  player: { coins: 0, rod: 1, bag: [], book: {}, maps: 0, chest: null },
+  player: { coins: 0, rod: 1, bag: [], book: {}, maps: 0, chest: null, owned: [], outfit: { hat: 'caping-bambu', shirt: 'kaos-biru' } },
   quest: { d: '', prog: {}, paid: false },
   days: [],         // { d, min, q, ok }
   flags: [],        // ids the child reported as wrong; never asked again
