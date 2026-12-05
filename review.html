@@ -42,6 +42,7 @@
   .decide textarea { flex: 1 1 100%; font: inherit; min-height: 2.5rem; padding: .4rem; border: 1px solid var(--line); border-radius: 6px; }
   footer { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: .75rem 1rem; display: flex; justify-content: center; gap: 1rem; align-items: center; }
   footer button { font: inherit; font-weight: 600; padding: .55rem 1.25rem; border-radius: 6px; border: 0; background: #1d4ed8; color: #fff; cursor: pointer; }
+  footer button.alt { background: var(--ok); }
   button:focus-visible, textarea:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 </style>
 </head>
@@ -50,10 +51,10 @@
   <h1>Review questions: <span id="batch"></span></h1>
   <p>For each passage: read it, check the questions (correct answers are green), then choose <b>Approve</b>, <b>Needs change</b> (write what to change), or <b>Reject</b>.
      Red boxes are automatic-check errors; orange boxes are warnings for you to judge. Your choices are saved in this browser as you go.
-     When done, click <b>Save decisions</b> and tell Claude.</p>
+     If everything looks right, <b>Approve all</b> approves every passage you haven't marked yet. When done, click <b>Save decisions</b> and tell Claude.</p>
 </header>
 <main id="list"></main>
-<footer><span id="progress"></span><button id="save">Save decisions</button></footer>
+<footer><span id="progress"></span><button id="all" class="alt">Approve all</button><button id="save">Save decisions</button></footer>
 <script>
 const b = new URLSearchParams(location.search).get('b');
 const KEY = `review-${b}`;
@@ -109,7 +110,12 @@ function persist() {
   document.getElementById('progress').textContent = `${done} of ${total} passages decided`;
 }
 
+// Approves every passage not marked yet; a passage already marked "Needs change" or "Reject" keeps its mark.
+document.getElementById('all').onclick = () =>
+  document.querySelectorAll('article:not(.approved):not(.revise):not(.rejected) button[data-s="approved"]').forEach(b => b.click());
+
 document.getElementById('save').onclick = () => {
+  if (!Object.values(decisions).some(d => d.status)) return alert('No passage is decided yet. Press Approve, Needs change or Reject on each passage (or Approve all), then save.');
   const blob = new Blob([JSON.stringify({ batch: b, decided: new Date().toISOString().slice(0, 10), decisions }, null, 1)], { type: 'application/json' });
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `decisions-${b}.json` });
   a.click();
