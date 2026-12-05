@@ -1,0 +1,17 @@
+{
+ "version": 2,
+ "packs": [
+  {
+   "id": "bi-2026-w50",
+   "url": "content/packs/bi-2026-w50.json",
+   "subject": "bahasa_indonesia",
+   "items": 64
+  },
+  {
+   "id": "bi-2026-w51",
+   "url": "content/packs/bi-2026-w51.json",
+   "subject": "bahasa_indonesia",
+   "items": 96
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review questions — Nusa Kail</title>
+<!-- Parent review screen (PLAN.md §3, step 6). Runs only on the laptop; never published.
+     Open: http://localhost:8642/review.html?b=<batch id> -->
+<style>
+  :root { --ok: #1b7f3b; --bad: #b42318; --warn: #a15c07; --line: #d9dde3; --muted: #5b6470; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1d2329; background: #f4f5f7; }
+  header, main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+  header h1 { margin: .5rem 0 0; font-size: 1.4rem; }
+  header p { margin: .25rem 0; color: var(--muted); }
+  article { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  article.approved { border-left: 6px solid var(--ok); }
+  article.revise { border-left: 6px solid var(--warn); }
+  article.rejected { border-left: 6px solid var(--bad); opacity: .7; }
+  h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .passage { white-space: pre-wrap; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: .75rem 0; }
+  .item { border-top: 1px solid var(--line); padding: .75rem 0; }
+  .item .tag { font-size: .8rem; color: var(--muted); }
+  ul.opts { list-style: none; padding: 0; margin: .4rem 0; }
+  ul.opts li { padding: .15rem .4rem; border-radius: 4px; }
+  ul.opts li.key { background: #e6f4ea; color: var(--ok); font-weight: 600; }
+  ul.opts li.key::after { content: "  ✓ key"; font-weight: 400; }
+  table { border-collapse: collapse; margin: .4rem 0; }
+  td { border: 1px solid var(--line); padding: .25rem .5rem; }
+  td.ans { color: var(--ok); font-weight: 600; white-space: nowrap; }
+  .expl, .evid { font-size: .92rem; margin: .25rem 0; }
+  .evid { color: var(--muted); }
+  .msg { font-size: .9rem; margin: .2rem 0; padding: .3rem .5rem; border-radius: 4px; }
+  .msg.error { background: #fdecea; color: var(--bad); }
+  .msg.warn { background: #fff4e5; color: var(--warn); }
+  .decide { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+  .decide button { font: inherit; padding: .45rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .decide button[aria-pressed="true"][data-s="approved"] { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .decide button[aria-pressed="true"][data-s="revise"] { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .decide button[aria-pressed="true"][data-s="rejected"] { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .decide textarea { flex: 1 1 100%; font: inherit; min-height: 2.5rem; padding: .4rem; border: 1px solid var(--line); border-radius: 6px; }
+  footer { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: .75rem 1rem; display: flex; justify-content: center; gap: 1rem; align-items: center; }
+  footer button { font: inherit; font-weight: 600; padding: .55rem 1.25rem; border-radius: 6px; border: 0; background: #1d4ed8; color: #fff; cursor: pointer; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Review questions: <span id="batch"></span></h1>
+  <p>For each passage: read it, check the questions (correct answers are green), then choose <b>Approve</b>, <b>Needs change</b> (write what to change), or <b>Reject</b>.
+     Red boxes are automatic-check errors; orange boxes are warnings for you to judge. Your choices are saved in this browser as you go.
+     When done, click <b>Save decisions</b> and tell Claude.</p>
+</header>
+<main id="list"></main>
+<footer><span id="progress"></span><button id="save">Save decisions</button></footer>
+<script>
+const b = new URLSearchParams(location.search).get('b');
+const KEY = `review-${b}`;
+const decisions = JSON.parse(localStorage.getItem(KEY) || '{}');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const msgs = r => r ? [...r.errors.map(m => `<p class="msg error">✗ ${esc(m)}</p>`), ...r.warnings.map(m => `<p class="msg warn">! ${esc(m)}</p>`)].join('') : '';
+const FORMAT = { pg: 'Pilihan ganda', pgk_mcma: 'PG kompleks (pilih lebih dari satu)', pgk_kategori: 'PG kompleks kategori' };
+
+function itemHtml(it, rep) {
+  const body = it.format === 'pgk_kategori'
+    ? `<table>${it.statements.map(s => `<tr><td>${esc(s.text)}</td><td class="ans">${esc(s.answer)}</td></tr>`).join('')}</table>`
+    : `<ul class="opts">${it.options.map(o => `<li class="${it.answer.includes(o.id) ? 'key' : ''}">${o.id.toUpperCase()}. ${esc(o.text)}</li>`).join('')}</ul>`;
+  return `<div class="item">
+    <div class="tag">${esc(it.id)} · ${FORMAT[it.format]} · ${esc(it.element.replace(/_/g, ' '))} / ${esc(it.topic.replace(/_/g, ' '))} · level ${it.level}</div>
+    <div><b>${esc(it.stem)}</b></div>${body}
+    ${it.evidence ? `<p class="evid">Evidence in text: “${esc(it.evidence)}”</p>` : ''}
+    <p class="expl"><i>Pembahasan:</i> ${esc(it.explanation)}</p>${msgs(rep.items[it.id])}</div>`;
+}
+
+function render(batch, rep) {
+  document.getElementById('batch').textContent = b;
+  const list = document.getElementById('list');
+  for (const s of batch.stimuli) {
+    const d = decisions[s.id] ?? {};
+    const el = document.createElement('article');
+    el.className = d.status ?? '';
+    el.innerHTML = `<h2>${esc(s.title)}</h2>
+      <div class="meta">${esc(s.id)} · ${esc(s.type.replace(/_/g, ' '))} · ${s.body.split(/\s+/).filter(Boolean).length} words</div>
+      ${msgs(rep.stimuli[s.id])}
+      <div class="passage">${esc(s.body)}</div>
+      ${batch.items.filter(i => i.stimulus_id === s.id).map(i => itemHtml(i, rep)).join('')}
+      <div class="decide">
+        ${[['approved', 'Approve'], ['revise', 'Needs change'], ['rejected', 'Reject']].map(([v, l]) =>
+          `<button data-s="${v}" aria-pressed="${d.status === v}">${l}</button>`).join('')}
+        <textarea aria-label="Note for ${esc(s.title)}" placeholder="Optional note, e.g. “question 3: option C is also right”">${esc(d.note ?? '')}</textarea>
+      </div>`;
+    el.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      decisions[s.id] = { ...decisions[s.id], status: btn.dataset.s };
+      el.className = btn.dataset.s;
+      el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === btn));
+      persist();
+    });
+    el.querySelector('textarea').oninput = e => { decisions[s.id] = { ...decisions[s.id], note: e.target.value }; persist(); };
+    list.append(el);
+  }
+  persist();
+}
+
+let total = 0;
+function persist() {
+  localStorage.setItem(KEY, JSON.stringify(decisions));
+  const done = Object.values(decisions).filter(d => d.status).length;
+  document.getElementById('progress').textContent = `${done} of ${total} passages decided`;
+}
+
+document.getElementById('save').onclick = () => {
+  const blob = new Blob([JSON.stringify({ batch: b, decided: new Date().toISOString().slice(0, 10), decisions }, null, 1)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `decisions-${b}.json` });
+  a.click();
+};
+
+Promise.all([`content/drafts/${b}.json`, `content/drafts/${b}.report.json`].map(u => fetch(u).then(r => r.json())))
+  .then(([batch, rep]) => { total = batch.stimuli.length; render(batch, rep); })
+  .catch(() => { document.getElementById('list').innerHTML = `<p class="msg error">Could not load batch “${esc(b)}”. Ask Claude to run the checks first.</p>`; });
+</script>
+</body>
+</html>

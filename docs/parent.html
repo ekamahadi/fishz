@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusa Kail — parent view</title>
+<!-- Parent view (PLAN.md §2): progress per subject/topic, weak areas, streak, time, reported questions, backup.
+     Reads the same browser storage as the game, so open it on HIS laptop. The PIN is a soft lock only. -->
+<style>
+  :root { --ink: #1d2329; --muted: #5b6470; --line: #dfe3e8; --bg: #f4f5f7; --card: #fff; --bar: #3b6fd8; --ok: #1b7f3b; --warn: #a15c07; --bad: #b42318; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.4rem; margin: .5rem 0 1rem; }
+  h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; }
+  .tile .k { color: var(--muted); font-size: .9rem; }
+  .tile .v { font-size: 1.8rem; font-weight: 700; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .meter { display: inline-block; width: 90px; height: 8px; background: #e9edf2; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+  .meter i { display: block; height: 100%; border-radius: 4px; background: var(--bar); }
+  .chart { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 160px; padding-top: 8px; border-bottom: 1px solid #c3c9d1; }
+  .chart .col { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; }
+  .chart .col:hover .b { filter: brightness(1.15); }
+  .chart .b { width: 100%; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 1px; }
+  .chart .goal { position: absolute; left: 0; right: 0; border-top: 1px dashed #8a93a0; pointer-events: none; }
+  .chart .goal span { position: absolute; right: 0; top: -1.3em; font-size: .78rem; color: var(--muted); }
+  .chart .tip { display: none; position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: .8rem; padding: 2px 8px; border-radius: 4px; white-space: nowrap; z-index: 1; }
+  .chart .col:hover .tip, .chart .col:focus .tip { display: block; }
+  .axis { display: flex; gap: 2px; font-size: .75rem; color: var(--muted); } .axis span { flex: 1; text-align: center; }
+  .warn { background: #fff4e5; color: var(--warn); border-radius: 6px; padding: .5rem .75rem; }
+  .good { color: var(--ok); }
+  button, input[type=password] { font: inherit; }
+  button { padding: .45rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  input[type=password] { padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; width: 8rem; letter-spacing: .3em; }
+  button:focus-visible, input:focus-visible, .col:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Loading…</p></main>
+<script type="module">
+import { stateOf, streak, localDate, addDays, dayEntry, NEW_PASSAGES_PER_DAY } from './js/srs.js';
+import { TEMPLATES, TOPIC_NAMES } from './js/math.js';
+import { loadPassages } from './js/bank.js';
+
+const SAVE_KEY = 'nusakail-v1', PIN_KEY = 'nusakail-pin', DAILY_MIN = 60;
+const BAHASA_NAMES = {
+  kosakata: 'Kosakata', identifikasi_objek: 'Mengenali objek', ikhtisar: 'Ikhtisar & urutan', informasi_tersurat: 'Informasi tersurat',
+  ide_pokok: 'Ide pokok', amanat: 'Amanat', tokoh: 'Tokoh & watak', peristiwa: 'Peristiwa & sebab', nilai: 'Nilai', perubahan: 'Perubahan',
+  ungkapan: 'Makna ungkapan', relevansi: 'Kaitan dengan kehidupan', kesesuaian: 'Kesesuaian isi', respons_emosional: 'Perasaan & tanggapan',
+};
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hash = async pin => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nusakail:' + pin)))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+// ── PIN gate (soft lock: keeps him out by accident, not a security boundary) ──
+function gate() {
+  const saved = localStorage.getItem(PIN_KEY);
+  app.innerHTML = `<h1>Nusa Kail — parent view</h1><section><h2>${saved ? 'Enter your PIN' : 'Choose a 4-digit PIN'}</h2>
+    <form id="f"><input type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" id="pin" required aria-label="PIN" autocomplete="off">
+    <button class="primary">${saved ? 'Open' : 'Save PIN'}</button> <span id="msg" class="muted"></span></form>
+    ${saved ? '' : '<p class="muted">The PIN is stored on this laptop only. If you forget it, ask Claude to reset it; his progress is not affected.</p>'}</section>`;
+  const pin = app.querySelector('#pin'); pin.focus();
+  app.querySelector('#f').onsubmit = async e => {
+    e.preventDefault();
+    const h = await hash(pin.value);
+    if (!saved) { localStorage.setItem(PIN_KEY, h); return show(); }
+    if (h === saved) return show();
+    app.querySelector('#msg').textContent = 'Wrong PIN.'; pin.value = '';
+  };
+}
+
+// ── Dashboard ──────────────────────────────────────────────────
+async function show() {
+  const state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+  if (!state) { app.innerHTML = `<h1>Nusa Kail — parent view</h1><section>No progress on this laptop yet. Open the game here first.${backupHtml()}</section>`; return wireBackup(null); }
+  let passages = [];
+  try { passages = await loadPassages(); } catch { /* shown below */ }
+  const today = localDate(), d = dayEntry(state, today);
+  const pct = (ok, n) => (n ? Math.round((100 * ok) / n) : null);
+
+  // Last 14 days of minutes.
+  const days = [...Array(14)].map((_, i) => addDays(today, i - 13)).map(day => ({ day, min: state.days.find(x => x.d === day)?.min ?? 0 }));
+  const week = days.slice(-7).reduce((s, x) => s + x.min, 0);
+  const top = Math.max(DAILY_MIN * 1.25, ...days.map(x => x.min));
+  const label = day => new Date(day + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+
+  // Per topic: answers + accuracy (from the engine's topic stats) and the 4 states of its questions.
+  const rows = [];
+  const byTopic = (subject, names, units) => {
+    for (const [topic, name] of Object.entries(names)) {
+      const t = state.topics[`${subject}/${topic}`] ?? { n: 0, ok: 0, mix: [60, 30, 10] };
+      const ids = units.filter(u => u.topic === topic).map(u => u.id);
+      if (!ids.length && !t.n) continue;
+      const st = { unseen: 0, wrong: 0, 'correct-once': 0, mastered: 0 };
+      for (const id of ids) st[stateOf(state, id)]++;
+      rows.push({ subject, name, n: t.n, ok: t.ok, acc: pct(t.ok, t.n), st, total: ids.length, mix: t.mix });
+    }
+  };
+  byTopic('matematika', TOPIC_NAMES, TEMPLATES);
+  byTopic('bahasa_indonesia', BAHASA_NAMES, passages.flatMap(p => p.items));
+  const subj = s => { const r = rows.filter(x => x.subject === s); const n = r.reduce((a, x) => a + x.n, 0), ok = r.reduce((a, x) => a + x.ok, 0); return { n, acc: pct(ok, n), mastered: r.reduce((a, x) => a + x.st.mastered, 0), total: r.reduce((a, x) => a + x.total, 0) }; };
+  const M = subj('matematika'), B = subj('bahasa_indonesia');
+  const weak = rows.filter(r => r.n >= 5).sort((a, b) => a.acc - b.acc).slice(0, 5);
+
+  // Reading stock: unseen passages ÷ new passages per day.
+  const unseenP = passages.filter(p => p.items.every(i => stateOf(state, i.id) === 'unseen')).length;
+  const stockDays = Math.floor(unseenP / NEW_PASSAGES_PER_DAY);
+  const flagged = state.flagLog ?? [];
+
+  const meter = v => (v === null ? '<span class="muted">—</span>' : `<span class="meter" aria-hidden="true"><i style="width:${v}%"></i></span>${v}%`);
+  const sName = s => (s === 'matematika' ? 'Matematika' : 'Bahasa Indonesia');
+  app.innerHTML = `<h1>Nusa Kail — parent view</h1>
+  <div class="tiles" style="margin-bottom:1rem">
+    <div class="tile"><div class="k">Today</div><div class="v">${Math.floor(d.min)} <span class="muted">/ ${DAILY_MIN} min</span></div><div class="muted">${d.q} answers · ${pct(d.ok, d.q) ?? '—'}% right</div></div>
+    <div class="tile"><div class="k">Streak</div><div class="v">${streak(state, today)}</div><div class="muted">weekdays in a row with ≥30 min</div></div>
+    <div class="tile"><div class="k">Last 7 days</div><div class="v">${Math.round(week)} <span class="muted">min</span></div><div class="muted">${days.slice(-7).filter(x => x.min > 0).length} days played</div></div>
+    <div class="tile"><div class="k">Coins · fish in bag</div><div class="v">${state.player.coins}</div><div class="muted">${state.player.bag.length} fish · rod ${state.player.rod}/3</div></div>
+  </div>
+
+  <section><h2>Minutes played per day</h2>
+    <div class="chart" role="img" aria-label="Minutes played per day, last 14 days">
+      <div class="goal" style="bottom:${(DAILY_MIN / top) * 100}%"><span>${DAILY_MIN}-min goal</span></div>
+      ${days.map(x => `<div class="col" tabindex="0"><div class="b" style="height:${(x.min / top) * 100}%"></div><span class="tip">${label(x.day)}: ${Math.floor(x.min)} min</span></div>`).join('')}
+    </div>
+    <div class="axis">${days.map((x, i) => `<span>${i % 2 ? '' : label(x.day)}</span>`).join('')}</div>
+    <details><summary>Show as table</summary><table><tr><th>Day</th><th>Minutes</th></tr>${days.map(x => `<tr><td>${label(x.day)}</td><td class="n">${Math.floor(x.min)}</td></tr>`).join('')}</table></details>
+  </section>
+
+  <section><h2>By subject</h2><table><tr><th>Subject</th><th class="n">Answers</th><th>Right</th><th class="n">Mastered</th></tr>
+    ${[['matematika', M], ['bahasa_indonesia', B]].map(([s, x]) => `<tr><td>${sName(s)}</td><td class="n">${x.n}</td><td>${meter(x.acc)}</td><td class="n">${x.mastered} / ${x.total}</td></tr>`).join('')}
+  </table><p class="muted">Math counts question <i>types</i> (each type is asked with new numbers every time). Bahasa counts individual reading questions.</p></section>
+
+  <section><h2>Weak areas</h2>
+    ${weak.length ? `<table>${weak.map(r => `<tr><td>${esc(r.name)} <span class="muted">· ${sName(r.subject)}</span></td><td>${meter(r.acc)}</td><td class="n muted">${r.n} answers</td></tr>`).join('')}</table>
+      <p class="muted">Lowest share of right answers, among topics with at least 5 answers. The game already serves these more often.</p>`
+      : '<p class="muted">Not enough answers yet: a topic needs at least 5.</p>'}
+  </section>
+
+  <section><h2>All topics</h2><table>
+    <tr><th>Topic</th><th class="n">Answers</th><th>Right</th><th class="n">Not seen</th><th class="n">Wrong</th><th class="n">Learning</th><th class="n">Mastered</th><th>Level mix (1/2/3)</th></tr>
+    ${rows.map(r => `<tr><td>${esc(r.name)}<div class="muted">${sName(r.subject)}</div></td><td class="n">${r.n}</td><td>${meter(r.acc)}</td>
+      <td class="n">${r.st.unseen}</td><td class="n">${r.st.wrong}</td><td class="n">${r.st['correct-once']}</td><td class="n">${r.st.mastered}</td><td class="muted">${r.subject === 'matematika' ? r.mix.join(' / ') : '—'}</td></tr>`).join('')}
+  </table><p class="muted">Learning = right at least once, waiting for its next review (after 3, 7 and 14 days). Mastered = right on all reviews; it retires.</p></section>
+
+  <section><h2>Reading stock</h2>
+    ${passages.length ? `<p>${unseenP} unread passages ≈ <b>${stockDays} school days</b> at ${NEW_PASSAGES_PER_DAY} new passages a day.</p>
+      ${stockDays < 10 ? '<p class="warn">⚠ Less than 10 days left. Ask Claude for this week’s batch (“batch minggu ini”).</p>' : '<p class="good">Enough for now.</p>'}`
+      : '<p class="warn">Could not load the passages. Check the internet connection.</p>'}
+  </section>
+
+  <section><h2>Questions he reported as wrong</h2>
+    ${flagged.length ? `<table>${flagged.map((f, i) => `<tr><td class="muted">${esc(f.d)}</td><td>${esc(f.stem)}<div class="muted">${esc(f.id)}</div></td><td><button data-unflag="${i}">Put back</button></td></tr>`).join('')}</table>
+      <p class="muted">These are no longer asked and did not count against him. Tell Claude the ids so the question can be fixed; “Put back” returns it to the game if it was actually fine.</p>`
+      : '<p class="muted">None.</p>'}
+  </section>
+
+  <section><h2>Backup</h2>${backupHtml()}</section>`;
+
+  app.querySelectorAll('[data-unflag]').forEach(b => b.onclick = () => {
+    const f = flagged.splice(Number(b.dataset.unflag), 1)[0];
+    state.flags = state.flags.filter(id => id !== f.id); state.flagLog = flagged;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state)); show();
+  });
+  wireBackup(state);
+}
+
+const backupHtml = () => `<p class="muted">His progress lives only in this browser. Export it weekly and keep the file safe. Clearing browser data would erase it.</p>
+  <button class="primary" id="export">Export progress</button> <label><button id="importBtn">Import progress…</button><input type="file" id="import" accept="application/json" hidden></label>`;
+function wireBackup(state) {
+  const ex = app.querySelector('#export');
+  if (ex) ex.onclick = () => {
+    if (!state) return alert('Nothing to export yet.');
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })), download: `nusakail-progress-${localDate()}.json` });
+    a.click();
+  };
+  const file = app.querySelector('#import');
+  app.querySelector('#importBtn').onclick = () => file.click();
+  file.onchange = async () => {
+    try {
+      const s = JSON.parse(await file.files[0].text());
+      if (s?.v !== 1 || !s.q || !s.player) throw new Error();
+      if (!confirm(`Replace the progress on this laptop with the backup from ${s.days?.at(-1)?.d ?? 'unknown date'}? This cannot be undone.`)) return;
+      localStorage.setItem(SAVE_KEY, JSON.stringify(s)); show();
+    } catch { alert('That file is not a Nusa Kail backup.'); }
+  };
+}
+
+gate();
+</script>
+</body>
+</html>
