@@ -34,9 +34,9 @@ navigator.storage?.persist?.();
 const session = newSession();
 
 // ── Question bank: math templates are built in; Bahasa packs are fetched in the background ──
-let passages = [], loaded = false;
+let passages = [], cards = [], loaded = false; // Bahasa passages (bottles), IPAS cards (Hutan Bakau)
 (async () => {
-  try { passages = await loadPassages(); } catch { toast('Cerita baru belum bisa dimuat. Memancing tetap bisa!'); }
+  try { [passages, cards] = await Promise.all([loadPassages(), loadPassages('ipas')]); } catch { toast('Cerita baru belum bisa dimuat. Memancing tetap bisa!'); }
   loaded = true;
   placeBottles();
 })();
@@ -703,7 +703,7 @@ function ask(ctxQ, done, keepOpen = false) {
     session.recent = [ctxQ.unit.id, ...session.recent].slice(0, 3);
     if (!ok && ctxQ.mode !== 'retry') session.retry.push({ kind, unit: ctxQ.unit, passage, at: session.count });
     save();
-    box.querySelector('#after').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? (kind === 'math' ? 'Dapat! 🎣' : 'Benar! 🗺️') : (kind === 'math' ? 'Yah, ikannya lepas…' : 'Belum tepat.')}${lost ? ` −${lost} 🪙` : ''}</b>
+    box.querySelector('#after').innerHTML = `<div class="result ${ok ? 'good' : 'bad'}"><b>${ok ? (kind === 'math' ? 'Dapat! 🎣' : kind === 'ipas' ? `Benar! +${IPAS_REWARD} 🪙` : 'Benar! 🗺️') : (kind === 'math' ? 'Yah, ikannya lepas…' : 'Belum tepat.')}${lost ? ` −${lost} 🪙` : ''}</b>
       <div>${T(q.explanation)}</div></div>
       <div class="actions"><button class="btn" id="next">Lanjut</button><button class="link" id="flag">Laporkan soal ini salah</button></div>`;
     hud();
@@ -801,12 +801,27 @@ function openShop() {
   }; });
 }
 
-// Hutan Bakau: IPAS (Phase 3). Its questions wait for the topic list (PLAN.md §9), so for now the post says what's coming.
+// Hutan Bakau: IPAS cards (Phase 3), from the chapters of his kelas VI book. Same rhythm as a bottle: read a short
+// card, answer its questions. Each right answer pays IPAS_REWARD coins; wrong ones cost coins as everywhere else.
+const IPAS_REWARD = 5;
 function openIpas() {
-  open(`<h2>Pos Pengamatan Hutan Bakau 🌿</h2><p>Di hutan bakau hidup kepiting, ikan glodok, burung, dan banyak makhluk lain.</p>
-    <p class="sub">Segera hadir: amati makhluk hidup di sini dan jawab soal IPAS untuk mengisi Jurnal Alam.</p>
-    <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
-  box.querySelector('#x').onclick = close;
+  if (!cards.length) {
+    open(`<h2>Pos Pengamatan Hutan Bakau 🌿</h2><p>Kartu IPAS sedang disiapkan. Segera hadir!</p>
+      <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
+    return void (box.querySelector('#x').onclick = close);
+  }
+  const pick = pickPassage(state, cards, today, session, Math.random, 'newIpas', 'ipas');
+  if (!pick) return toast('Kartu IPAS hari ini sudah selesai. Datang lagi besok!');
+  let k = 0, right = 0;
+  const next = () => {
+    if (k >= pick.asks.length) { close(); save(); return toast(`Kartu selesai: ${right} dari ${pick.asks.length} benar. +${right * IPAS_REWARD} 🪙`); }
+    const { item, mode } = pick.asks[k++];
+    ask({ q: item, unit: item, mode, kind: 'ipas', passage: pick.passage, title: `Kartu IPAS · soal ${k} dari ${pick.asks.length}` }, ok => {
+      if (ok) { right++; state.player.coins += IPAS_REWARD; }
+      next();
+    }, true);
+  };
+  next();
 }
 
 const questList = () => quests(state, today, passagesLeftToday(state, passages, today) + (state.quest.prog.botol ?? 0));

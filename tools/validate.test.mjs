@@ -29,3 +29,19 @@ test('a valid batch passes and each broken rule is caught', () => {
   assert.equal(check(good(), [], { i1: ['a'], i2: ['Benar', 'Salah', 'Benar'] }).errors, 0);
   assert.equal(check(good(), [], { i1: ['b'], i2: ['Benar', 'Salah', 'Benar'] }).errors, 1, 're-solve mismatch');
 });
+
+test('IPAS cards: 40–80 words, topics from his book, level-1 items quote the card', () => {
+  const card = Array(12).fill('Matahari adalah sebuah bintang.').join(' '); // 48 words
+  const ipas = () => ({
+    stimuli: [{ id: 'k1', type: 'kartu_ipas', title: 'Matahari', body: card }],
+    items: [{ id: 'k1-1', stimulus_id: 'k1', subject: 'ipas', element: 'alam_semesta', topic: 'tata_surya', level: 1, difficulty: 1,
+      format: 'pg', stem: 'Matahari adalah ....', explanation: 'Lihat kartu.', evidence: 'Matahari adalah sebuah bintang.',
+      options: [{ id: 'a', text: 'bintang' }, { id: 'b', text: 'planet' }, { id: 'c', text: 'satelit' }, { id: 'd', text: 'komet' }], answer: ['a'] }],
+  });
+  assert.equal(check(ipas()).errors, 0);
+  const errs = mutate => { const b = ipas(); mutate(b); return check(b).errors; };
+  assert.ok(errs(b => { b.stimuli[0].body = body; }), 'card over 80 words');
+  assert.ok(errs(b => { b.items[0].topic = 'fotosintesis'; }), 'topic not in his book');
+  assert.ok(errs(b => { delete b.items[0].evidence; }), 'level-1 item without a quote');
+  assert.equal(errs(b => { delete b.items[0].evidence; b.items[0].level = 3; }), 0, 'level-3 reasoning needs no quote');
+});

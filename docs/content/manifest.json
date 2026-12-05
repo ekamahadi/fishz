@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "packs": [
   {
    "id": "bi-2026-w50",
@@ -12,6 +12,12 @@
    "url": "content/packs/bi-2026-w51.json",
    "subject": "bahasa_indonesia",
    "items": 96
+  },
+  {
+   "id": "ipas-2026-w49",
+   "url": "content/packs/ipas-2026-w49.json",
+   "subject": "ipas",
+   "items": 24
   }
  ]
 }

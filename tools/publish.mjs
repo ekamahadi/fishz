@@ -23,7 +23,7 @@ writeFileSync(`docs/content/packs/${id}.json`, JSON.stringify({ stimuli, items }
 const mf = 'docs/content/manifest.json';
 const manifest = JSON.parse(readFileSync(mf, 'utf8'));
 manifest.packs = manifest.packs.filter(p => p.id !== id);
-manifest.packs.push({ id, url: `content/packs/${id}.json`, subject: 'bahasa_indonesia', items: items.length });
+manifest.packs.push({ id, url: `content/packs/${id}.json`, subject: items[0]?.subject ?? 'bahasa_indonesia', items: items.length });
 manifest.version++;
 writeFileSync(mf, JSON.stringify(manifest, null, 1));
 

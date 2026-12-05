@@ -13,7 +13,14 @@ export const TOPICS = {
   evaluasi_apresiasi: ['relevansi', 'kesesuaian', 'respons_emosional'],
 };
 const LEVEL = { pemahaman_tekstual: 1, pemahaman_inferensial: 2, evaluasi_apresiasi: 3 };
-const TYPES = ['teks_informasi', 'teks_fiksi', 'puisi'];
+// IPAS kelas VI (Kurikulum Merdeka, the chapters of his school book): chapter → its sections A–D. TKA doesn't test IPAS.
+export const IPAS_TOPICS = {
+  budaya: ['keragaman_budaya', 'kearifan_lokal', 'melestarikan_budaya', 'kearifan_lokal_globalisasi'],
+  energi: ['hemat_energi', 'energi_alternatif', 'mitigasi_perubahan_iklim'],
+  ekonomi: ['keragaman_ekonomi', 'tahapan_kegiatan_ekonomi', 'ekonomi_kreatif'],
+  alam_semesta: ['alam_semesta', 'tata_surya', 'bumi_dan_pergerakannya', 'posisi_bumi_bulan_matahari'],
+};
+const TYPES = ['teks_informasi', 'teks_fiksi', 'puisi', 'kartu_ipas']; // kartu_ipas: a short IPAS reading card
 // ponytail: tiny blocklist; the parent's review is the real age-appropriateness gate.
 const BLOCK = /\b(bunuh|membunuh|darah|pistol|senjata api|rokok|bir|judi|narkoba|mabuk)\b/i;
 const ALL_OF_ABOVE = /semua (jawaban )?(di atas )?benar|semua di atas/i;
@@ -38,8 +45,8 @@ export function check(batch, existing = [], resolve = null) {
     if (!TYPES.includes(s.type)) E(`type must be one of ${TYPES.join(', ')}`);
     if (!s.title || !s.body) { E('title and body are required'); continue; }
     if (s.type !== 'puisi') {
-      const wc = words(s.body).length;
-      if (wc < 150 || wc > 200) E(`${wc} words (must be 150–200)`);
+      const wc = words(s.body).length, [lo, hi] = s.type === 'kartu_ipas' ? [40, 80] : [150, 200];
+      if (wc < lo || wc > hi) E(`${wc} words (must be ${lo}–${hi})`);
       const long = sentences(s.body).filter(x => words(x).length > 7);
       if (long.some(x => words(x).length > 12)) E('a sentence has more than 12 words');
       if (long.length) W(`${long.length} sentence(s) over 7 words, e.g. "${long[0]}"`);
@@ -57,7 +64,12 @@ export function check(batch, existing = [], resolve = null) {
     seen.add(it.id);
     const s = stim.get(it.stimulus_id);
     if (!s) E(`unknown stimulus ${it.stimulus_id}`);
-    if (!(it.element in LEVEL)) E(`unknown element ${it.element}`);
+    if (it.subject === 'ipas') {
+      if (!(it.element in IPAS_TOPICS)) E(`unknown IPAS chapter ${it.element}`);
+      else if (!IPAS_TOPICS[it.element].includes(it.topic)) E(`topic ${it.topic} not in ${it.element}`);
+      if (![1, 2, 3].includes(it.level)) E('level must be 1–3');
+      if (s && s.type !== 'kartu_ipas') E('IPAS items belong to an IPAS card');
+    } else if (!(it.element in LEVEL)) E(`unknown element ${it.element}`);
     else {
       if (!TOPICS[it.element].includes(it.topic)) E(`topic ${it.topic} not in ${it.element}`);
       if (it.level !== LEVEL[it.element]) E(`level must be ${LEVEL[it.element]} for ${it.element}`);
@@ -87,7 +99,8 @@ export function check(batch, existing = [], resolve = null) {
       texts.push(...st.map(x => x.text));
     } else E(`unknown format ${it.format}`);
 
-    if (it.element === 'pemahaman_tekstual' && !it.evidence) E('tekstual items need an evidence quote');
+    // Level-1 reading questions (and level-1 IPAS questions) must be answerable from a quote in the text.
+    if ((it.element === 'pemahaman_tekstual' || (it.subject === 'ipas' && it.level === 1)) && !it.evidence) E('level-1 items need an evidence quote');
     if (it.evidence && s && !norm(s.body).includes(norm(it.evidence))) E('evidence quote is not word-for-word in the passage');
     if (texts.some(t => BLOCK.test(t))) E('blocked word in item');
 

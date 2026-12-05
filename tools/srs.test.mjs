@@ -103,3 +103,11 @@ test('30 simulated days: math always has a question, ≤2 new passages a day, qu
   }
   assert.ok(masteredPassageItems >= 0);
 });
+
+test('IPAS cards have their own daily allowance of new cards', () => {
+  const s = newState(), day = '2027-01-04', mk = (id, t) => ({ id, items: [{ id: `${id}-1`, topicKey: t, level: 1 }] });
+  const bahasa = [1, 2, 3].map(i => mk(`b${i}`, 'bahasa_indonesia/kosakata')), ipas = [1, 2, 3].map(i => mk(`k${i}`, 'ipas/tata_surya'));
+  for (let i = 0; i < NEW_PASSAGES_PER_DAY; i++) assert.ok(pickPassage(s, ipas, day, newSession(), Math.random, 'newIpas', 'ipas'));
+  assert.equal(pickPassage(s, ipas, day, newSession(), Math.random, 'newIpas', 'ipas'), null, 'IPAS allowance used up');
+  assert.ok(pickPassage(s, bahasa, day, newSession()), 'Bahasa bottles are not affected');
+});

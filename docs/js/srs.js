@@ -15,6 +15,7 @@ export const newState = () => ({
   mastered: [],     // retired ids
   topics: {},       // 'subject/topic' → { recent: [0|1…], mix: [L1, L2, L3], n, ok }
   newPassages: { d: '', n: 0 },
+  newIpas: { d: '', n: 0 },     // IPAS cards have their own daily allowance of new ones
   player: { coins: 0, rod: 1, bag: [], book: {}, maps: 0, chest: null, owned: [], outfit: { hat: 'caping-bambu', shirt: 'kaos-biru' } },
   quest: { d: '', prog: {}, paid: false },
   days: [],         // { d, min, q, ok }
@@ -98,10 +99,11 @@ export function pickMath(state, templates, today, session, rng = Math.random) {
   return { unit: pickWeak(state, learning.length ? learning : notRecent, rng), mode: 'practice' };
 }
 
-// Bahasa: units are passages ({ id, items: [{ id, topicKey, level }] }); spaced repetition is per item.
-// Returns { passage, asks: [{ item, mode }] } or null when nothing should be read today.
-export function pickPassage(state, passages, today, session, rng = Math.random) {
-  const ri = session.retry.findIndex(r => r.kind === 'bahasa' && session.count - r.at >= RETRY_GAP);
+// Bahasa (and IPAS cards): units are passages ({ id, items: [{ id, topicKey, level }] }); spaced repetition is per item.
+// Returns { passage, asks: [{ item, mode }] } or null when nothing should be read today. `slot` names the state field that
+// counts today's new passages, and `kind` the retry queue, so Bahasa bottles and IPAS cards keep separate allowances.
+export function pickPassage(state, passages, today, session, rng = Math.random, slot = 'newPassages', kind = 'bahasa') {
+  const ri = session.retry.findIndex(r => r.kind === kind && session.count - r.at >= RETRY_GAP);
   if (ri >= 0) { const r = session.retry.splice(ri, 1)[0]; return { passage: r.passage, asks: [{ item: r.unit, mode: 'retry' }] }; }
   const live = passages.map(p => ({ ...p, items: p.items.filter(i => !state.flags.includes(i.id)) })).filter(p => p.items.length);
   const isDue = i => state.q[i.id] && state.q[i.id].due <= today;
@@ -112,11 +114,11 @@ export function pickPassage(state, passages, today, session, rng = Math.random) 
 
   const due = live.filter(p => p.items.some(isDue) && !seenToday(p));
   if (due.length) return { passage: due[0], asks: asksFor(due[0]) };
-  if (state.newPassages.d !== today) state.newPassages = { d: today, n: 0 };
+  if (state[slot]?.d !== today) state[slot] = { d: today, n: 0 };
   const fresh = live.filter(isNew);
-  if (fresh.length && state.newPassages.n < NEW_PASSAGES_PER_DAY) {
+  if (fresh.length && state[slot].n < NEW_PASSAGES_PER_DAY) {
     const p = fresh[Math.floor(rng() * fresh.length)]; // random, so stories and facts mix
-    state.newPassages.n++;
+    state[slot].n++;
     return { passage: p, asks: asksFor(p) };
   }
   return null;

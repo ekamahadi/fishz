@@ -1,0 +1,1159 @@
+{
+ "stimuli": [
+  {
+   "id": "st-ipas-0001",
+   "type": "kartu_ipas",
+   "title": "Indonesia Kaya Budaya",
+   "body": "Indonesia memiliki lebih dari 1.300 suku bangsa. Setiap suku punya budaya sendiri. Ada rumah adat, pakaian adat, tarian, dan lagu daerah. Contohnya, rumah gadang berasal dari Sumatra Barat. Tari kecak berasal dari Bali. Keragaman ini membuat Indonesia unik. Kita perlu saling menghargai budaya teman. Semboyan kita adalah Bhinneka Tunggal Ika. Artinya, berbeda-beda tetapi tetap satu."
+  },
+  {
+   "id": "st-ipas-0002",
+   "type": "kartu_ipas",
+   "title": "Sasi dan Subak",
+   "body": "Kearifan lokal adalah cara hidup bijak yang diwariskan nenek moyang. Contohnya sasi di Maluku dan Papua. Sasi adalah larangan mengambil hasil alam untuk sementara waktu. Selama sasi, warga tidak boleh menangkap ikan di tempat tertentu. Mereka juga tidak boleh memetik kelapa. Setelah sasi dibuka, hasilnya melimpah. Dengan sasi, alam tetap lestari. Di Bali ada subak, yaitu aturan bersama untuk membagi air sawah."
+  },
+  {
+   "id": "st-ipas-0003",
+   "type": "kartu_ipas",
+   "title": "Hemat Listrik di Rumah",
+   "body": "Listrik di rumah kita sebagian besar dibuat dari batu bara. Batu bara tidak dapat diperbarui. Jika terus dipakai, persediaannya bisa habis. Karena itu, kita perlu hemat energi. Caranya mudah. Matikan lampu saat siang hari. Cabut pengisi daya jika tidak dipakai. Gunakan lampu LED yang lebih hemat. Buka jendela agar udara segar masuk, sehingga kipas angin jarang dinyalakan."
+  },
+  {
+   "id": "st-ipas-0004",
+   "type": "kartu_ipas",
+   "title": "Energi dari Alam",
+   "body": "Energi alternatif adalah energi pengganti bahan bakar fosil. Energi ini dapat diperbarui. Sinar matahari dapat diubah menjadi listrik dengan panel surya. Angin dapat memutar kincir untuk membuat listrik. Di Sidrap, Sulawesi Selatan, ada pembangkit listrik tenaga angin. Aliran air juga bisa memutar turbin. Panas dari dalam bumi pun dapat dimanfaatkan. Energi alternatif lebih ramah lingkungan."
+  },
+  {
+   "id": "st-ipas-0005",
+   "type": "kartu_ipas",
+   "title": "Dari Laut ke Meja Makan",
+   "body": "Pak Rudi seorang nelayan. Setiap pagi ia menangkap ikan di laut. Kegiatan ini disebut produksi. Ikan lalu dibawa ke tempat pelelangan ikan. Pedagang membelinya dan mengirimnya ke pasar. Kegiatan menyalurkan barang ini disebut distribusi. Bu Sari membeli ikan di pasar untuk dimasak. Kegiatan memakai barang ini disebut konsumsi. Ketiga kegiatan itu saling berhubungan."
+  },
+  {
+   "id": "st-ipas-0006",
+   "type": "kartu_ipas",
+   "title": "Batik dan Ekonomi Kreatif",
+   "body": "Ekonomi kreatif adalah kegiatan ekonomi yang mengandalkan ide dan kreativitas. Contohnya membuat kerajinan, kuliner, dan desain. Di Pekalongan, banyak warga membuat batik. Motif batik terus dikembangkan agar disukai pembeli. Batik dijual ke berbagai daerah, bahkan ke luar negeri. Usaha ini membuka lapangan kerja. Penghasilan warga pun bertambah."
+  },
+  {
+   "id": "st-ipas-0007",
+   "type": "kartu_ipas",
+   "title": "Keluarga Matahari",
+   "body": "Tata surya terdiri atas Matahari dan benda langit yang mengelilinginya. Matahari adalah sebuah bintang. Ada delapan planet dalam tata surya. Planet terdekat dengan Matahari adalah Merkurius. Urutan berikutnya adalah Venus, Bumi, dan Mars. Setelah itu ada Jupiter, Saturnus, Uranus, dan Neptunus. Jupiter adalah planet terbesar. Bumi adalah satu-satunya planet yang diketahui memiliki kehidupan."
+  },
+  {
+   "id": "st-ipas-0008",
+   "type": "kartu_ipas",
+   "title": "Bumi Berputar dan Beredar",
+   "body": "Bumi berputar pada porosnya. Gerakan ini disebut rotasi. Satu kali rotasi memerlukan waktu sekitar 24 jam. Rotasi menyebabkan terjadinya siang dan malam. Bagian Bumi yang menghadap Matahari mengalami siang. Bumi juga bergerak mengelilingi Matahari. Gerakan itu disebut revolusi. Satu kali revolusi memerlukan waktu sekitar 365 hari. Itulah lamanya satu tahun."
+  }
+ ],
+ "items": [
+  {
+   "id": "ipas-0001-1",
+   "subject": "ipas",
+   "element": "budaya",
+   "topic": "keragaman_budaya",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0001",
+   "stem": "Menurut kartu, rumah gadang berasal dari daerah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sumatra Barat"
+    },
+    {
+     "id": "b",
+     "text": "Bali"
+    },
+    {
+     "id": "c",
+     "text": "Jawa Tengah"
+    },
+    {
+     "id": "d",
+     "text": "Kalimantan Timur"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Contohnya, rumah gadang berasal dari Sumatra Barat.",
+   "explanation": "Kartu menyebutkan rumah gadang berasal dari Sumatra Barat. Bali disebut sebagai asal tari kecak.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0001-2",
+   "subject": "ipas",
+   "element": "budaya",
+   "topic": "keragaman_budaya",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_mcma",
+   "stimulus_id": "st-ipas-0001",
+   "stem": "Sikap yang sesuai dengan semboyan Bhinneka Tunggal Ika adalah .... (Pilih semua yang benar.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Menonton tarian daerah teman dengan senang hati"
+    },
+    {
+     "id": "b",
+     "text": "Mengejek logat bahasa daerah teman"
+    },
+    {
+     "id": "c",
+     "text": "Mau berteman dengan anak dari suku lain"
+    },
+    {
+     "id": "d",
+     "text": "Hanya mau mengenal budaya daerah sendiri"
+    }
+   ],
+   "answer": [
+    "a",
+    "c"
+   ],
+   "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Menghargai tarian teman dan berteman dengan anak dari suku lain sesuai dengan semboyan itu. Mengejek atau menolak budaya lain tidak sesuai.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0001-3",
+   "subject": "ipas",
+   "element": "budaya",
+   "topic": "keragaman_budaya",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0001",
+   "stem": "Mengapa kita perlu menghargai budaya teman yang berbeda?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Agar kita dapat hidup rukun walaupun berbeda"
+    },
+    {
+     "id": "b",
+     "text": "Agar budaya teman menjadi sama dengan budaya kita"
+    },
+    {
+     "id": "c",
+     "text": "Agar kita tidak perlu mengenal budaya sendiri"
+    },
+    {
+     "id": "d",
+     "text": "Agar jumlah suku di Indonesia bertambah"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Saling menghargai membuat orang yang berbeda budaya dapat hidup rukun. Tujuannya bukan menyamakan budaya atau mengubah jumlah suku.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0002-1",
+   "subject": "ipas",
+   "element": "budaya",
+   "topic": "kearifan_lokal",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0002",
+   "stem": "Menurut kartu, sasi adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "larangan mengambil hasil alam untuk sementara waktu"
+    },
+    {
+     "id": "b",
+     "text": "aturan bersama untuk membagi air sawah"
+    },
+    {
+     "id": "c",
+     "text": "pesta panen setelah musim hujan"
+    },
+    {
+     "id": "d",
+     "text": "cara menangkap ikan dengan jaring besar"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Sasi adalah larangan mengambil hasil alam untuk sementara waktu.",
+   "explanation": "Kartu menjelaskan bahwa sasi adalah larangan mengambil hasil alam untuk sementara waktu. Aturan membagi air sawah adalah subak.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0002-2",
+   "subject": "ipas",
+   "element": "budaya",
+   "topic": "kearifan_lokal",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0002",
+   "stem": "Mengapa hasil laut melimpah setelah sasi dibuka?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ikan dan hewan laut sempat tumbuh dan berkembang biak"
+    },
+    {
+     "id": "b",
+     "text": "Warga membeli ikan dari daerah lain"
+    },
+    {
+     "id": "c",
+     "text": "Air laut menjadi lebih asin"
+    },
+    {
+     "id": "d",
+     "text": "Nelayan memakai perahu yang lebih besar"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Selama sasi, ikan dan hewan laut tidak ditangkap. Mereka sempat tumbuh dan berkembang biak, sehingga hasilnya melimpah saat sasi dibuka.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0002-3",
+   "subject": "ipas",
+   "element": "budaya",
+   "topic": "kearifan_lokal",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0002",
+   "stem": "Tentukan apakah kegiatan berikut sesuai atau tidak sesuai dengan semangat kearifan lokal seperti sasi.",
+   "labels": [
+    "Sesuai",
+    "Tidak sesuai"
+   ],
+   "statements": [
+    {
+     "text": "Menangkap ikan kecil lalu melepaskannya kembali ke laut.",
+     "answer": "Sesuai"
+    },
+    {
+     "text": "Memetik semua buah di kebun walaupun belum matang.",
+     "answer": "Tidak sesuai"
+    },
+    {
+     "text": "Membuang sampah ke sungai karena airnya mengalir.",
+     "answer": "Tidak sesuai"
+    },
+    {
+     "text": "Menanam pohon pengganti setelah menebang pohon.",
+     "answer": "Sesuai"
+    }
+   ],
+   "explanation": "Semangat sasi adalah mengambil hasil alam secukupnya agar alam tetap lestari. Melepas ikan kecil dan menanam pohon pengganti sesuai dengan semangat itu. Memetik buah yang belum matang dan membuang sampah ke sungai merusak alam.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0003-1",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "hemat_energi",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0003",
+   "stem": "Menurut kartu, listrik di rumah kita sebagian besar dibuat dari ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "batu bara"
+    },
+    {
+     "id": "b",
+     "text": "angin"
+    },
+    {
+     "id": "c",
+     "text": "sinar matahari"
+    },
+    {
+     "id": "d",
+     "text": "air terjun"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Listrik di rumah kita sebagian besar dibuat dari batu bara.",
+   "explanation": "Kartu menyebutkan bahwa listrik di rumah kita sebagian besar dibuat dari batu bara.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0003-2",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "hemat_energi",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_mcma",
+   "stimulus_id": "st-ipas-0003",
+   "stem": "Manakah kegiatan yang termasuk hemat energi? (Pilih semua yang benar.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mematikan televisi saat tidak ditonton"
+    },
+    {
+     "id": "b",
+     "text": "Membiarkan pintu kulkas terbuka lama"
+    },
+    {
+     "id": "c",
+     "text": "Memakai lampu LED"
+    },
+    {
+     "id": "d",
+     "text": "Menyalakan lampu kamar sepanjang siang"
+    },
+    {
+     "id": "e",
+     "text": "Mencabut pengisi daya setelah baterai ponsel penuh"
+    }
+   ],
+   "answer": [
+    "a",
+    "c",
+    "e"
+   ],
+   "explanation": "Mematikan televisi, memakai lampu LED, dan mencabut pengisi daya mengurangi pemakaian listrik. Membiarkan kulkas terbuka dan menyalakan lampu pada siang hari justru memboroskan listrik.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0003-3",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "hemat_energi",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0003",
+   "stem": "Mengapa kita perlu menghemat listrik walaupun kita mampu membayarnya?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Karena batu bara bisa habis, dan hemat listrik menjaga persediaannya untuk masa depan"
+    },
+    {
+     "id": "b",
+     "text": "Karena listrik hanya boleh dipakai pada malam hari"
+    },
+    {
+     "id": "c",
+     "text": "Karena lampu akan rusak jika sering dinyalakan"
+    },
+    {
+     "id": "d",
+     "text": "Karena batu bara dapat dibuat lagi dengan cepat"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Listrik kita sebagian besar dibuat dari batu bara, yang tidak dapat diperbarui. Hemat listrik membantu agar persediaannya tidak cepat habis. Batu bara tidak dapat dibuat lagi dengan cepat.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0004-1",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "energi_alternatif",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0004",
+   "stem": "Alat yang mengubah sinar matahari menjadi listrik adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "panel surya"
+    },
+    {
+     "id": "b",
+     "text": "kincir angin"
+    },
+    {
+     "id": "c",
+     "text": "turbin air"
+    },
+    {
+     "id": "d",
+     "text": "kompor gas"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Sinar matahari dapat diubah menjadi listrik dengan panel surya.",
+   "explanation": "Kartu menyebutkan bahwa sinar matahari diubah menjadi listrik dengan panel surya. Kincir angin memakai angin, dan turbin air memakai aliran air.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0004-2",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "energi_alternatif",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0004",
+   "stem": "Tentukan apakah sumber energi berikut dapat diperbarui atau tidak dapat diperbarui.",
+   "labels": [
+    "Dapat diperbarui",
+    "Tidak dapat diperbarui"
+   ],
+   "statements": [
+    {
+     "text": "Sinar matahari",
+     "answer": "Dapat diperbarui"
+    },
+    {
+     "text": "Batu bara",
+     "answer": "Tidak dapat diperbarui"
+    },
+    {
+     "text": "Angin",
+     "answer": "Dapat diperbarui"
+    },
+    {
+     "text": "Minyak bumi",
+     "answer": "Tidak dapat diperbarui"
+    }
+   ],
+   "explanation": "Sinar matahari dan angin selalu tersedia, jadi dapat diperbarui. Batu bara dan minyak bumi adalah bahan bakar fosil yang bisa habis.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0004-3",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "energi_alternatif",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0004",
+   "stem": "Sebuah pulau kecil hampir selalu cerah, tetapi jarang berangin dan tidak punya sungai. Energi alternatif yang paling cocok untuk pulau itu adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "panel surya"
+    },
+    {
+     "id": "b",
+     "text": "kincir angin"
+    },
+    {
+     "id": "c",
+     "text": "turbin air di sungai"
+    },
+    {
+     "id": "d",
+     "text": "minyak bumi"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Pulau itu banyak mendapat sinar matahari, jadi panel surya paling cocok. Kincir angin perlu angin, dan turbin air perlu aliran sungai. Minyak bumi bukan energi alternatif.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0005-1",
+   "subject": "ipas",
+   "element": "ekonomi",
+   "topic": "tahapan_kegiatan_ekonomi",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0005",
+   "stem": "Menurut kartu, kegiatan menyalurkan barang disebut ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "distribusi"
+    },
+    {
+     "id": "b",
+     "text": "produksi"
+    },
+    {
+     "id": "c",
+     "text": "konsumsi"
+    },
+    {
+     "id": "d",
+     "text": "promosi"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Kegiatan menyalurkan barang ini disebut distribusi.",
+   "explanation": "Kartu menyebutkan bahwa kegiatan menyalurkan barang disebut distribusi. Produksi adalah menghasilkan barang, dan konsumsi adalah memakai barang.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0005-2",
+   "subject": "ipas",
+   "element": "ekonomi",
+   "topic": "tahapan_kegiatan_ekonomi",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0005",
+   "stem": "Tentukan apakah kegiatan berikut termasuk produksi atau konsumsi.",
+   "labels": [
+    "Produksi",
+    "Konsumsi"
+   ],
+   "statements": [
+    {
+     "text": "Petani menanam padi di sawah.",
+     "answer": "Produksi"
+    },
+    {
+     "text": "Adik makan nasi goreng untuk sarapan.",
+     "answer": "Konsumsi"
+    },
+    {
+     "text": "Penjahit membuat baju seragam.",
+     "answer": "Produksi"
+    },
+    {
+     "text": "Ayah memakai sepatu baru ke kantor.",
+     "answer": "Konsumsi"
+    }
+   ],
+   "explanation": "Menanam padi dan membuat baju menghasilkan barang, jadi termasuk produksi. Makan nasi goreng dan memakai sepatu adalah memakai barang, jadi termasuk konsumsi.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0005-3",
+   "subject": "ipas",
+   "element": "ekonomi",
+   "topic": "tahapan_kegiatan_ekonomi",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0005",
+   "stem": "Jika pedagang tidak dapat mengirim ikan ke pasar karena jalan rusak, apa yang paling mungkin terjadi?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ikan sulit didapat di pasar dan harganya bisa naik"
+    },
+    {
+     "id": "b",
+     "text": "Nelayan menangkap ikan lebih banyak"
+    },
+    {
+     "id": "c",
+     "text": "Bu Sari tidak perlu memasak lagi"
+    },
+    {
+     "id": "d",
+     "text": "Ikan di laut menjadi lebih sedikit"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Jika distribusi terganggu, ikan tidak sampai ke pasar. Ikan menjadi sulit didapat, sehingga harganya bisa naik. Ini menunjukkan bahwa produksi, distribusi, dan konsumsi saling berhubungan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0006-1",
+   "subject": "ipas",
+   "element": "ekonomi",
+   "topic": "ekonomi_kreatif",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0006",
+   "stem": "Menurut kartu, ekonomi kreatif mengandalkan ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "ide dan kreativitas"
+    },
+    {
+     "id": "b",
+     "text": "hasil tambang"
+    },
+    {
+     "id": "c",
+     "text": "tanah yang luas"
+    },
+    {
+     "id": "d",
+     "text": "bantuan dari luar negeri"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Ekonomi kreatif adalah kegiatan ekonomi yang mengandalkan ide dan kreativitas.",
+   "explanation": "Kartu menjelaskan bahwa ekonomi kreatif mengandalkan ide dan kreativitas.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0006-2",
+   "subject": "ipas",
+   "element": "ekonomi",
+   "topic": "ekonomi_kreatif",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_mcma",
+   "stimulus_id": "st-ipas-0006",
+   "stem": "Manakah yang termasuk contoh ekonomi kreatif? (Pilih semua yang benar.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Membuat tas anyaman bambu dengan desain baru"
+    },
+    {
+     "id": "b",
+     "text": "Menambang batu bara"
+    },
+    {
+     "id": "c",
+     "text": "Membuat kue khas daerah dengan kemasan menarik"
+    },
+    {
+     "id": "d",
+     "text": "Menebang kayu di hutan"
+    },
+    {
+     "id": "e",
+     "text": "Membuat video animasi tentang cerita rakyat"
+    }
+   ],
+   "answer": [
+    "a",
+    "c",
+    "e"
+   ],
+   "explanation": "Tas anyaman dengan desain baru, kue khas dengan kemasan menarik, dan video animasi lahir dari ide dan kreativitas. Menambang dan menebang kayu mengambil hasil alam, bukan ekonomi kreatif.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0006-3",
+   "subject": "ipas",
+   "element": "ekonomi",
+   "topic": "ekonomi_kreatif",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0006",
+   "stem": "Mengapa usaha batik di Pekalongan dapat menunjang kesejahteraan masyarakat?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Karena membuka lapangan kerja sehingga penghasilan warga bertambah"
+    },
+    {
+     "id": "b",
+     "text": "Karena batik hanya boleh dipakai oleh warga Pekalongan"
+    },
+    {
+     "id": "c",
+     "text": "Karena warga tidak perlu bekerja lagi"
+    },
+    {
+     "id": "d",
+     "text": "Karena batik tidak perlu dijual"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Usaha batik membuka lapangan kerja. Warga yang bekerja mendapat penghasilan, sehingga kesejahteraan mereka meningkat.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0007-1",
+   "subject": "ipas",
+   "element": "alam_semesta",
+   "topic": "tata_surya",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0007",
+   "stem": "Menurut kartu, planet terbesar dalam tata surya adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "Jupiter"
+    },
+    {
+     "id": "b",
+     "text": "Saturnus"
+    },
+    {
+     "id": "c",
+     "text": "Bumi"
+    },
+    {
+     "id": "d",
+     "text": "Neptunus"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Jupiter adalah planet terbesar.",
+   "explanation": "Kartu menyebutkan bahwa Jupiter adalah planet terbesar.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0007-2",
+   "subject": "ipas",
+   "element": "alam_semesta",
+   "topic": "tata_surya",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0007",
+   "stem": "Planet yang letaknya di antara Bumi dan Jupiter adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mars"
+    },
+    {
+     "id": "b",
+     "text": "Venus"
+    },
+    {
+     "id": "c",
+     "text": "Saturnus"
+    },
+    {
+     "id": "d",
+     "text": "Merkurius"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Urutan planet dari Matahari adalah Merkurius, Venus, Bumi, Mars, Jupiter, dan seterusnya. Jadi, Mars terletak di antara Bumi dan Jupiter.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0007-3",
+   "subject": "ipas",
+   "element": "alam_semesta",
+   "topic": "tata_surya",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0007",
+   "stem": "Tentukan benar atau salah pernyataan berikut.",
+   "labels": [
+    "Benar",
+    "Salah"
+   ],
+   "statements": [
+    {
+     "text": "Venus lebih dekat ke Matahari daripada Bumi.",
+     "answer": "Benar"
+    },
+    {
+     "text": "Neptunus adalah planet terdekat dengan Matahari.",
+     "answer": "Salah"
+    },
+    {
+     "text": "Matahari termasuk planet dalam tata surya.",
+     "answer": "Salah"
+    },
+    {
+     "text": "Mars lebih jauh dari Matahari daripada Bumi.",
+     "answer": "Benar"
+    }
+   ],
+   "explanation": "Dari urutan planet, Venus lebih dekat ke Matahari daripada Bumi, dan Mars lebih jauh. Planet terdekat adalah Merkurius, bukan Neptunus. Matahari adalah bintang, bukan planet.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0008-1",
+   "subject": "ipas",
+   "element": "alam_semesta",
+   "topic": "bumi_dan_pergerakannya",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0008",
+   "stem": "Menurut kartu, gerakan Bumi berputar pada porosnya disebut ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "rotasi"
+    },
+    {
+     "id": "b",
+     "text": "revolusi"
+    },
+    {
+     "id": "c",
+     "text": "gerhana"
+    },
+    {
+     "id": "d",
+     "text": "orbit"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Gerakan ini disebut rotasi.",
+   "explanation": "Kartu menyebutkan bahwa gerakan Bumi berputar pada porosnya disebut rotasi. Revolusi adalah gerakan Bumi mengelilingi Matahari.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0008-2",
+   "subject": "ipas",
+   "element": "alam_semesta",
+   "topic": "bumi_dan_pergerakannya",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0008",
+   "stem": "Saat Indonesia mengalami siang, bagian Bumi yang membelakangi Matahari sedang mengalami ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "malam"
+    },
+    {
+     "id": "b",
+     "text": "siang"
+    },
+    {
+     "id": "c",
+     "text": "musim hujan"
+    },
+    {
+     "id": "d",
+     "text": "gerhana"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Bagian Bumi yang menghadap Matahari mengalami siang. Bagian yang membelakangi Matahari tidak mendapat cahaya, jadi mengalami malam.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0008-3",
+   "subject": "ipas",
+   "element": "alam_semesta",
+   "topic": "bumi_dan_pergerakannya",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0008",
+   "stem": "Mengapa siang dan malam berganti setiap hari, sedangkan tahun berganti sekitar 365 hari sekali?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Karena rotasi memerlukan sekitar 24 jam, sedangkan revolusi memerlukan sekitar 365 hari"
+    },
+    {
+     "id": "b",
+     "text": "Karena Matahari mengelilingi Bumi setiap hari"
+    },
+    {
+     "id": "c",
+     "text": "Karena Bulan menutupi Matahari setiap malam"
+    },
+    {
+     "id": "d",
+     "text": "Karena revolusi lebih cepat daripada rotasi"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Siang dan malam terjadi karena rotasi, yang lamanya sekitar 24 jam. Satu tahun adalah lamanya revolusi, yaitu sekitar 365 hari. Bumi yang mengelilingi Matahari, bukan sebaliknya.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-05",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  }
+ ]
+}

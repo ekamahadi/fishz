@@ -34,7 +34,7 @@ The game is in Bahasa Indonesia. It has no accounts, no chat, no ads and no trac
     - Better rods (bigger bag, faster bites).
     - In the **Toko Pulau** shop: caping and kaos colours, and island décor (flower bed, pier lanterns, flag, beach umbrella, campfire, jukung). Décor stays on the island for good.
 - **Time of day:** the island's light follows the laptop's clock: pagi, siang, sore and malam, shown in the top bar. It's cosmetic only, and there's no daily play limit.
-- **Hutan Bakau** (Phase 3, in progress): a mangrove islet reached by a boardwalk, with an observation post where IPAS questions will appear.
+- **Hutan Bakau** (Phase 3): a mangrove islet reached by a boardwalk. Its observation post serves short IPAS reading cards (40–80 words, 2–3 questions each) from the four chapters of the kelas VI IPAS book: culture and local wisdom, saving energy and climate, community economy, and the universe. A right answer pays +5 coins. New cards are limited to 2 a day, counted separately from the bottles.
 - **Parent view** (`parent.html`, behind a 4-digit PIN):
   - Today's minutes, a weekday streak (≥30 minutes) and a 14-day chart.
   - Accuracy by subject and topic, and weak areas.
@@ -66,7 +66,7 @@ node --test tools/*.test.mjs
 - **A sea creature:** add one row to `ROWS` in `docs/js/species.js`: name, rarity, look, colour, accent, pattern. Never rename a species that has shipped, because saved catches are counted by its id.
 - **A shop item:** add one row to `SHOP` in `docs/js/game.js`. For décor, also add its picture and position to `DECOR`.
 - **A math generator:** add it in `docs/js/math.js`, with its own answer checker in `tools/math.test.mjs`.
-- **Bahasa reading passages** go through a review routine before he sees them:
+- **Bahasa reading passages and IPAS cards** go through a review routine before he sees them. IPAS cards use `"type": "kartu_ipas"`, items use `"subject": "ipas"`, and chapters and sections come from `IPAS_TOPICS` in `tools/validate.mjs`:
   1. Draft a batch as JSON in `content/drafts/` (not committed).
   2. `node tools/validate.mjs content/drafts/<batch>.json` runs the automatic checks: format, word counts, the evidence quote must appear in the passage, duplicates.
   3. Make a copy without answers (`--blind`) and have it solved again independently. Every answer key is compared to that re-solve.
@@ -100,4 +100,5 @@ review.html              local page for reviewing draft batches (reads content/d
   - A full TKA practice exam (*Simulasi*).
 - **Phase 3:** IPAS in the Hutan Bakau area. TKA doesn't test IPAS, so it stays a small optional part.
   - **Built:** the islet, the boardwalk, the mangroves and the observation post.
-  - **In progress:** the questions, based on the four chapters of his kelas VI IPAS book.
+  - **Done:** IPAS reading cards, using the same review routine as the Bahasa passages.
+  - **Published:** the first batch of 8 cards (24 questions), 2 per chapter. More batches follow the same routine.
