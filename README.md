@@ -47,13 +47,13 @@ The game is in Bahasa Indonesia. It has no accounts, no chat, no ads and no trac
 
 ## Run it locally
 
-You need any static web server (for example Python 3) and Node.js 18+ for the tools and tests. There is no build step and no dependencies.
+You need Node.js 18+. There is no build step and no dependencies.
 
 ```bash
-python3 -m http.server 8642
+node tools/serve.mjs
 ```
 
-Then open http://localhost:8642/docs/ (the game) or http://localhost:8642/docs/parent.html (the parent view). Run the server from the repository root, so `review.html` can also read `content/drafts/`.
+Then open http://localhost:8642/docs/ (the game) or http://localhost:8642/docs/parent.html (the parent view). The same server stores the parent's choices from `review.html`. (Any static web server is enough to play the game.)
 
 Run the tests (math answer keys, spaced repetition, species table, question validator):
 
@@ -72,8 +72,8 @@ node --test tools/*.test.mjs
   1. Draft a batch as JSON in `content/drafts/` (not committed).
   2. `node tools/validate.mjs content/drafts/<batch>.json` runs the automatic checks: format, word counts, the evidence quote must appear in the passage, duplicates.
   3. Make a copy without answers (`--blind`) and have it solved again independently. Every answer key is compared to that re-solve.
-  4. The parent reviews each passage in `review.html` and saves a decisions file.
-  5. `node tools/publish.mjs content/drafts/<batch>.json <decisions.json>` copies the approved passages into `docs/content/packs/` and updates `docs/content/manifest.json`.
+  4. The parent reviews each passage at `http://localhost:8642/review.html?b=<batch>`. Each click is stored right away in `content/drafts/decisions-<batch>.json`.
+  5. `node tools/publish.mjs content/drafts/<batch>.json content/drafts/decisions-<batch>.json` copies the approved passages into `docs/content/packs/` and updates `docs/content/manifest.json`.
 
 ## Project structure
 
@@ -88,8 +88,8 @@ docs/                    the website (GitHub Pages serves this folder)
   js/species.js          the 200 sea creatures, their shapes, and rarity by difficulty (no DOM)
   content/manifest.json  list of published question packs
   content/packs/         approved Bahasa question packs
-tools/                   validate.mjs, publish.mjs and the tests (*.test.mjs)
-review.html              local page for reviewing draft batches (reads content/drafts/)
+tools/                   serve.mjs (local server), validate.mjs, publish.mjs and the tests (*.test.mjs)
+review.html              local page for reviewing draft batches (needs tools/serve.mjs)
 ```
 
 ## Phases
