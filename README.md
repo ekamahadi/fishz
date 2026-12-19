@@ -102,4 +102,4 @@ review.html              local page for reviewing draft batches (reads content/d
 - **Phase 3:** IPAS in the Hutan Bakau area. TKA doesn't test IPAS, so it stays a small optional part.
   - **Built:** the islet, the boardwalk, the mangroves and the observation post.
   - **Done:** IPAS reading cards, using the same review routine as the Bahasa passages.
-  - **Published:** the first batch of 8 cards (24 questions), 2 per chapter. More batches follow the same routine.
+  - **Published:** 18 cards (54 questions). More batches follow the same routine.

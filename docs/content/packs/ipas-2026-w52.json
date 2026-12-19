@@ -1,0 +1,1442 @@
+{
+ "stimuli": [
+  {
+   "id": "st-ipas-0009",
+   "type": "kartu_ipas",
+   "title": "Perjalanan Makanan",
+   "body": "Makanan diolah oleh sistem pencernaan. Di mulut, gigi menghaluskan makanan. Air liur membuatnya lunak. Makanan lalu turun melalui kerongkongan ke lambung. Di lambung, makanan diaduk dengan asam dan enzim. Setelah itu, makanan masuk ke usus halus. Di usus halus, sari makanan diserap oleh tubuh. Sisanya masuk ke usus besar. Usus besar menyerap air dari sisa makanan. Akhirnya, sisa itu dikeluarkan melalui anus."
+  },
+  {
+   "id": "st-ipas-0010",
+   "type": "kartu_ipas",
+   "title": "Menjaga Paru-Paru",
+   "body": "Kita bernapas dengan paru-paru. Udara masuk melalui hidung. Rambut halus di hidung menyaring debu. Udara lalu melewati batang tenggorokan menuju paru-paru. Di sana, oksigen diserap dan karbon dioksida dilepaskan. Asap dan debu dapat merusak paru-paru. Karena itu, pakailah masker saat udara kotor. Berolahragalah secara teratur. Bukalah jendela rumah setiap pagi. Tanamlah pohon agar udara lebih segar."
+  },
+  {
+   "id": "st-ipas-0011",
+   "type": "kartu_ipas",
+   "title": "Penghuni Hutan Bakau",
+   "body": "Ekosistem terdiri atas komponen biotik dan abiotik. Komponen biotik adalah makhluk hidup. Komponen abiotik adalah benda tak hidup. Di hutan bakau hidup kepiting, udang, ikan, dan burung bangau. Ada pula pohon bakau yang akarnya kuat. Mereka bergantung pada air, lumpur, udara, dan cahaya matahari. Kepiting menggali lubang di lumpur. Lubang itu membuat udara masuk ke tanah. Akar bakau pun tumbuh lebih baik."
+  },
+  {
+   "id": "st-ipas-0012",
+   "type": "kartu_ipas",
+   "title": "Rantai Makanan di Sawah",
+   "body": "Makhluk hidup memperoleh energi dari makanan. Di sawah, padi membuat makanannya sendiri. Karena itu, padi disebut produsen. Belalang memakan padi. Katak memakan belalang. Ular memakan katak. Elang memakan ular. Urutan makan dan dimakan ini disebut rantai makanan. Jika satu makhluk hilang, keseimbangan terganggu. Makhluk hidup yang mati diuraikan oleh jamur dan bakteri. Hasilnya menyuburkan tanah."
+  },
+  {
+   "id": "st-ipas-0013",
+   "type": "kartu_ipas",
+   "title": "Getaran Menjadi Bunyi",
+   "body": "Bunyi berasal dari benda yang bergetar. Senar gitar bergetar saat dipetik. Kulit gendang bergetar saat dipukul. Bunyi merambat melalui zat padat, cair, dan gas. Bunyi tidak dapat merambat di ruang hampa. Jika mengenai dinding yang keras, bunyi dipantulkan. Di tebing, pantulan terdengar setelah kita berteriak. Pantulan itu disebut gema. Karpet dan busa justru menyerap bunyi."
+  },
+  {
+   "id": "st-ipas-0014",
+   "type": "kartu_ipas",
+   "title": "Cahaya di Sekitar Kita",
+   "body": "Cahaya merambat lurus. Karena itu, benda yang tidak tembus cahaya memiliki bayangan. Cahaya dapat menembus benda bening, seperti kaca. Cahaya juga dapat dipantulkan. Kita melihat wajah di cermin karena pemantulan. Selain itu, cahaya dapat dibiaskan. Pembiasan terjadi saat cahaya melewati dua zat berbeda. Contohnya, pensil di dalam gelas berisi air tampak patah."
+  },
+  {
+   "id": "st-ipas-0015",
+   "type": "kartu_ipas",
+   "title": "Letak Negara Kita",
+   "body": "Indonesia adalah negara kepulauan. Jumlah pulaunya lebih dari 17.000. Indonesia terletak di antara dua benua, yaitu Asia dan Australia. Indonesia juga diapit dua samudra, yaitu Samudra Hindia dan Samudra Pasifik. Garis khatulistiwa melintasi wilayah kita. Karena itu, Indonesia beriklim tropis. Matahari bersinar sepanjang tahun. Kita hanya mengenal dua musim. Musim itu adalah kemarau dan hujan."
+  },
+  {
+   "id": "st-ipas-0016",
+   "type": "kartu_ipas",
+   "title": "Membaca Peta",
+   "body": "Peta adalah gambar permukaan bumi yang diperkecil. Peta memiliki judul, skala, legenda, dan arah mata angin. Legenda menjelaskan arti simbol pada peta. Skala menunjukkan perbandingan jarak di peta dan jarak sebenarnya. Pada skala 1 : 100.000, jarak 1 cm mewakili 1 km. Warna biru biasanya menunjukkan perairan. Warna cokelat menunjukkan pegunungan. Kini ada peta digital di ponsel. Peta itu dapat menunjukkan letak kita."
+  },
+  {
+   "id": "st-ipas-0017",
+   "type": "kartu_ipas",
+   "title": "Pattimura dari Maluku",
+   "body": "Pattimura adalah pahlawan dari Maluku. Nama aslinya Thomas Matulessy. Saat itu, Belanda menguasai perdagangan rempah-rempah. Rakyat dipaksa bekerja dan hidup menderita. Pada tahun 1817, Pattimura memimpin rakyat Saparua. Mereka bersatu merebut Benteng Duurstede. Belanda lalu mengirim pasukan yang lebih besar. Pattimura tertangkap, tetapi tidak mau bekerja sama dengan Belanda. Namanya kini dipakai untuk jalan, bandara, dan universitas."
+  },
+  {
+   "id": "st-ipas-0018",
+   "type": "kartu_ipas",
+   "title": "Bumi yang Makin Hangat",
+   "body": "Kendaraan dan pabrik menghasilkan karbon dioksida. Gas ini menahan panas di sekitar Bumi. Jika terlalu banyak, suhu Bumi meningkat. Cuaca menjadi sulit diperkirakan. Es di kutub mencair dan permukaan laut naik. Upaya mengurangi penyebabnya disebut mitigasi. Pohon menyerap karbon dioksida, jadi menanam pohon sangat membantu. Kita juga dapat bersepeda dan menghemat listrik. Setiap orang dapat ikut serta."
+  }
+ ],
+ "items": [
+  {
+   "id": "ipas-0009-1",
+   "subject": "ipas",
+   "element": "tubuh_manusia",
+   "topic": "sistem_organ",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0009",
+   "stem": "Menurut kartu, sari makanan diserap di ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "usus halus"
+    },
+    {
+     "id": "b",
+     "text": "usus besar"
+    },
+    {
+     "id": "c",
+     "text": "lambung"
+    },
+    {
+     "id": "d",
+     "text": "kerongkongan"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Di usus halus, sari makanan diserap oleh tubuh.",
+   "explanation": "Kartu menyebutkan bahwa sari makanan diserap di usus halus. Usus besar menyerap air dari sisa makanan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0009-2",
+   "subject": "ipas",
+   "element": "tubuh_manusia",
+   "topic": "sistem_organ",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0009",
+   "stem": "Urutan organ yang dilalui makanan adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "mulut – kerongkongan – lambung – usus halus – usus besar"
+    },
+    {
+     "id": "b",
+     "text": "mulut – kerongkongan – lambung – usus besar – usus halus"
+    },
+    {
+     "id": "c",
+     "text": "mulut – kerongkongan – usus halus – lambung – usus besar"
+    },
+    {
+     "id": "d",
+     "text": "mulut – lambung – kerongkongan – usus halus – usus besar"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Dari mulut, makanan turun melalui kerongkongan ke lambung. Lalu, makanan masuk ke usus halus dan terakhir ke usus besar.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0009-3",
+   "subject": "ipas",
+   "element": "tubuh_manusia",
+   "topic": "sistem_organ",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0009",
+   "stem": "Mengapa kita dianjurkan mengunyah makanan sampai halus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Agar usus besar dapat menyerap seluruh sari makanan"
+    },
+    {
+     "id": "b",
+     "text": "Agar makanan langsung keluar dari tubuh"
+    },
+    {
+     "id": "c",
+     "text": "Agar makanan lebih mudah diolah oleh lambung dan usus"
+    },
+    {
+     "id": "d",
+     "text": "Agar makanan tidak perlu melewati lambung"
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Makanan yang halus lebih mudah bercampur dengan enzim dan lebih mudah diserap. Makanan tetap harus melewati semua organ pencernaan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0010-1",
+   "subject": "ipas",
+   "element": "tubuh_manusia",
+   "topic": "kesehatan_tubuh",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0010",
+   "stem": "Menurut kartu, bagian yang menyaring debu di hidung adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "batang tenggorokan"
+    },
+    {
+     "id": "b",
+     "text": "rambut halus"
+    },
+    {
+     "id": "c",
+     "text": "paru-paru"
+    },
+    {
+     "id": "d",
+     "text": "oksigen"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "evidence": "Rambut halus di hidung menyaring debu.",
+   "explanation": "Kartu menyebutkan bahwa rambut halus di hidung menyaring debu.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0010-2",
+   "subject": "ipas",
+   "element": "tubuh_manusia",
+   "topic": "kesehatan_tubuh",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0010",
+   "stem": "Tentukan apakah kebiasaan berikut baik atau tidak baik bagi paru-paru!",
+   "labels": [
+    "Baik",
+    "Tidak baik"
+   ],
+   "statements": [
+    {
+     "text": "Memakai masker saat menyapu halaman yang berdebu.",
+     "answer": "Baik"
+    },
+    {
+     "text": "Membakar sampah plastik di depan rumah.",
+     "answer": "Tidak baik"
+    },
+    {
+     "text": "Bersepeda setiap pagi di taman.",
+     "answer": "Baik"
+    },
+    {
+     "text": "Menutup jendela kamar sepanjang hari saat udara luar segar.",
+     "answer": "Tidak baik"
+    }
+   ],
+   "explanation": "Masker melindungi dari debu, dan olahraga menyehatkan paru-paru. Asap plastik merusak paru-paru. Kamar yang selalu tertutup membuat udara segar tidak dapat masuk.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0010-3",
+   "subject": "ipas",
+   "element": "tubuh_manusia",
+   "topic": "kesehatan_tubuh",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0010",
+   "stem": "Mengapa bernapas melalui hidung lebih baik daripada melalui mulut?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Karena debu disaring lebih dahulu oleh rambut halus di hidung"
+    },
+    {
+     "id": "b",
+     "text": "Karena hidung menghasilkan oksigen"
+    },
+    {
+     "id": "c",
+     "text": "Karena mulut tidak dapat dilewati udara"
+    },
+    {
+     "id": "d",
+     "text": "Karena udara dari hidung tidak melewati paru-paru"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Hidung memiliki rambut halus yang menyaring debu, sedangkan mulut tidak. Udara dari hidung maupun mulut sama-sama menuju paru-paru.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0011-1",
+   "subject": "ipas",
+   "element": "ekosistem",
+   "topic": "biotik_abiotik",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0011",
+   "stem": "Menurut kartu, komponen abiotik adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "hewan kecil"
+    },
+    {
+     "id": "b",
+     "text": "makhluk hidup"
+    },
+    {
+     "id": "c",
+     "text": "tumbuhan air"
+    },
+    {
+     "id": "d",
+     "text": "benda tak hidup"
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "evidence": "Komponen abiotik adalah benda tak hidup.",
+   "explanation": "Kartu menjelaskan bahwa komponen abiotik adalah benda tak hidup. Makhluk hidup termasuk komponen biotik.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0011-2",
+   "subject": "ipas",
+   "element": "ekosistem",
+   "topic": "biotik_abiotik",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_mcma",
+   "stimulus_id": "st-ipas-0011",
+   "stem": "Manakah yang termasuk komponen biotik di hutan bakau? (Pilih semua yang benar.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "kepiting"
+    },
+    {
+     "id": "b",
+     "text": "pohon bakau"
+    },
+    {
+     "id": "c",
+     "text": "burung bangau"
+    },
+    {
+     "id": "d",
+     "text": "lumpur"
+    },
+    {
+     "id": "e",
+     "text": "cahaya matahari"
+    }
+   ],
+   "answer": [
+    "a",
+    "b",
+    "c"
+   ],
+   "explanation": "Kepiting, pohon bakau, dan burung bangau adalah makhluk hidup. Lumpur dan cahaya matahari adalah benda tak hidup.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0011-3",
+   "subject": "ipas",
+   "element": "ekosistem",
+   "topic": "biotik_abiotik",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0011",
+   "stem": "Apa yang paling mungkin terjadi pada pohon bakau jika semua kepiting di sana hilang?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pohon bakau pindah mencari tanah lain"
+    },
+    {
+     "id": "b",
+     "text": "Akarnya tumbuh kurang baik karena udara sulit masuk ke tanah"
+    },
+    {
+     "id": "c",
+     "text": "Akarnya tumbuh lebih baik karena tanah tidak berlubang"
+    },
+    {
+     "id": "d",
+     "text": "Tidak ada pengaruh karena kepiting bukan tumbuhan"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Lubang kepiting membuat udara masuk ke tanah sehingga akar tumbuh baik. Tanpa kepiting, udara lebih sulit masuk. Ini menunjukkan bahwa komponen ekosistem saling bergantung.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0012-1",
+   "subject": "ipas",
+   "element": "ekosistem",
+   "topic": "keseimbangan_ekosistem",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0012",
+   "stem": "Menurut kartu, urutan makan dan dimakan disebut ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "produsen"
+    },
+    {
+     "id": "b",
+     "text": "keseimbangan alam"
+    },
+    {
+     "id": "c",
+     "text": "rantai makanan"
+    },
+    {
+     "id": "d",
+     "text": "penguraian"
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "evidence": "Urutan makan dan dimakan ini disebut rantai makanan.",
+   "explanation": "Kartu menyebutkan bahwa urutan makan dan dimakan disebut rantai makanan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0012-2",
+   "subject": "ipas",
+   "element": "ekosistem",
+   "topic": "keseimbangan_ekosistem",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0012",
+   "stem": "Jamur dan bakteri pada kartu berperan sebagai ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "pengurai"
+    },
+    {
+     "id": "b",
+     "text": "produsen"
+    },
+    {
+     "id": "c",
+     "text": "pemakan tumbuhan"
+    },
+    {
+     "id": "d",
+     "text": "pemangsa ular"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Jamur dan bakteri menguraikan makhluk hidup yang mati, jadi perannya adalah pengurai.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0012-3",
+   "subject": "ipas",
+   "element": "ekosistem",
+   "topic": "keseimbangan_ekosistem",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0012",
+   "stem": "Petani menangkap hampir semua katak di sawah. Apa yang paling mungkin terjadi?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Belalang bertambah banyak dan padi lebih banyak dimakan"
+    },
+    {
+     "id": "b",
+     "text": "Padi tumbuh lebih subur karena aman dari hama"
+    },
+    {
+     "id": "c",
+     "text": "Belalang habis karena tidak ada katak"
+    },
+    {
+     "id": "d",
+     "text": "Ular bertambah banyak karena makanannya melimpah"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Katak memakan belalang. Jika katak hilang, belalang bertambah dan memakan lebih banyak padi. Ular justru kekurangan makanan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0013-1",
+   "subject": "ipas",
+   "element": "gelombang",
+   "topic": "bunyi",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0013",
+   "stem": "Menurut kartu, bunyi berasal dari ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "benda yang bergetar"
+    },
+    {
+     "id": "b",
+     "text": "benda yang keras"
+    },
+    {
+     "id": "c",
+     "text": "ruang yang hampa"
+    },
+    {
+     "id": "d",
+     "text": "udara yang dingin"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "evidence": "Bunyi berasal dari benda yang bergetar.",
+   "explanation": "Kartu menyebutkan bahwa bunyi berasal dari benda yang bergetar, misalnya senar gitar.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0013-2",
+   "subject": "ipas",
+   "element": "gelombang",
+   "topic": "bunyi",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0013",
+   "stem": "Tentukan benar atau salah pernyataan tentang bunyi berikut!",
+   "labels": [
+    "Benar",
+    "Salah"
+   ],
+   "statements": [
+    {
+     "text": "Ikan di dalam air dapat menangkap bunyi dari perahu.",
+     "answer": "Benar"
+    },
+    {
+     "text": "Dua orang di ruang hampa dapat saling mendengar suara.",
+     "answer": "Salah"
+    },
+    {
+     "text": "Gendang berbunyi karena kulitnya bergetar.",
+     "answer": "Benar"
+    },
+    {
+     "text": "Bunyi hanya merambat melalui udara.",
+     "answer": "Salah"
+    }
+   ],
+   "explanation": "Bunyi merambat melalui zat padat, cair, dan gas, jadi dapat merambat di air. Di ruang hampa tidak ada zat perantara, sehingga bunyi tidak merambat.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0013-3",
+   "subject": "ipas",
+   "element": "gelombang",
+   "topic": "bunyi",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0013",
+   "stem": "Dinding studio musik sering dilapisi busa. Alasannya adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "busa menyerap bunyi sehingga pantulannya berkurang"
+    },
+    {
+     "id": "b",
+     "text": "busa membuat bunyi dipantulkan lebih kuat"
+    },
+    {
+     "id": "c",
+     "text": "busa membuat alat musik tidak bergetar"
+    },
+    {
+     "id": "d",
+     "text": "busa mengubah bunyi menjadi cahaya"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Busa menyerap bunyi. Pantulan di dalam studio berkurang sehingga suara terdengar lebih jelas.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0014-1",
+   "subject": "ipas",
+   "element": "gelombang",
+   "topic": "cahaya",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0014",
+   "stem": "Menurut kartu, kita dapat melihat wajah di cermin karena cahaya mengalami ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "pembiasan"
+    },
+    {
+     "id": "b",
+     "text": "pemantulan"
+    },
+    {
+     "id": "c",
+     "text": "penyerapan"
+    },
+    {
+     "id": "d",
+     "text": "penguraian"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "evidence": "Kita melihat wajah di cermin karena pemantulan.",
+   "explanation": "Kartu menyebutkan bahwa kita melihat wajah di cermin karena pemantulan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0014-2",
+   "subject": "ipas",
+   "element": "gelombang",
+   "topic": "cahaya",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0014",
+   "stem": "Dasar kolam yang airnya jernih tampak lebih dangkal. Peristiwa ini sama dengan ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "wajah yang terlihat di cermin"
+    },
+    {
+     "id": "b",
+     "text": "bayangan pohon di tanah pada siang hari"
+    },
+    {
+     "id": "c",
+     "text": "cahaya lampu yang dihalangi buku"
+    },
+    {
+     "id": "d",
+     "text": "pensil di dalam gelas berisi air yang tampak patah"
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Keduanya terjadi karena pembiasan, yaitu cahaya melewati air lalu udara. Bayangan terjadi karena cahaya merambat lurus, dan wajah di cermin terjadi karena pemantulan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0014-3",
+   "subject": "ipas",
+   "element": "gelombang",
+   "topic": "cahaya",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0014",
+   "stem": "Rani ingin membuat wayang bayangan di dinding. Bahan yang paling cocok untuk wayangnya adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "karton tebal"
+    },
+    {
+     "id": "b",
+     "text": "kaca tipis"
+    },
+    {
+     "id": "c",
+     "text": "air dalam gelas"
+    },
+    {
+     "id": "d",
+     "text": "plastik bening"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Bayangan jelas terbentuk jika cahaya terhalang. Karton tebal tidak dapat ditembus cahaya, sedangkan plastik bening, kaca, dan air dapat ditembus cahaya.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0015-1",
+   "subject": "ipas",
+   "element": "geografi",
+   "topic": "letak_geografis_indonesia",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0015",
+   "stem": "Menurut kartu, Indonesia terletak di antara Benua ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "Eropa dan Asia"
+    },
+    {
+     "id": "b",
+     "text": "Australia dan Amerika"
+    },
+    {
+     "id": "c",
+     "text": "Asia dan Afrika"
+    },
+    {
+     "id": "d",
+     "text": "Asia dan Australia"
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "evidence": "Indonesia terletak di antara dua benua, yaitu Asia dan Australia.",
+   "explanation": "Kartu menyebutkan bahwa Indonesia terletak di antara Benua Asia dan Benua Australia.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0015-2",
+   "subject": "ipas",
+   "element": "geografi",
+   "topic": "letak_geografis_indonesia",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_mcma",
+   "stimulus_id": "st-ipas-0015",
+   "stem": "Apa akibat letak Indonesia yang dilintasi garis khatulistiwa? (Pilih semua yang benar.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Indonesia memiliki empat musim"
+    },
+    {
+     "id": "b",
+     "text": "Matahari bersinar sepanjang tahun"
+    },
+    {
+     "id": "c",
+     "text": "Indonesia mengalami musim salju setiap tahun"
+    },
+    {
+     "id": "d",
+     "text": "Indonesia beriklim tropis"
+    }
+   ],
+   "answer": [
+    "b",
+    "d"
+   ],
+   "explanation": "Daerah di sekitar khatulistiwa mendapat sinar matahari sepanjang tahun dan beriklim tropis. Indonesia hanya memiliki dua musim.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0015-3",
+   "subject": "ipas",
+   "element": "geografi",
+   "topic": "letak_geografis_indonesia",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0015",
+   "stem": "Letak Indonesia di antara dua benua dan dua samudra menguntungkan perdagangan. Alasannya adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "Indonesia tidak memerlukan barang dari negara lain"
+    },
+    {
+     "id": "b",
+     "text": "samudra membuat kapal asing tidak dapat datang"
+    },
+    {
+     "id": "c",
+     "text": "semua pulau di Indonesia berukuran sama"
+    },
+    {
+     "id": "d",
+     "text": "banyak kapal dari berbagai negara melewati perairan Indonesia"
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Indonesia berada di jalur pelayaran antara dua benua dan dua samudra. Banyak kapal lewat dan singgah, sehingga perdagangan berkembang.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0016-1",
+   "subject": "ipas",
+   "element": "geografi",
+   "topic": "membaca_peta",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0016",
+   "stem": "Menurut kartu, bagian peta yang menjelaskan arti simbol adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "arah mata angin"
+    },
+    {
+     "id": "b",
+     "text": "legenda"
+    },
+    {
+     "id": "c",
+     "text": "judul"
+    },
+    {
+     "id": "d",
+     "text": "skala"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "evidence": "Legenda menjelaskan arti simbol pada peta.",
+   "explanation": "Kartu menyebutkan bahwa legenda menjelaskan arti simbol pada peta.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0016-2",
+   "subject": "ipas",
+   "element": "geografi",
+   "topic": "membaca_peta",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0016",
+   "stem": "Pada peta berskala 1 : 100.000, jarak dua desa adalah 4 cm. Jarak sebenarnya kedua desa itu adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "40 km"
+    },
+    {
+     "id": "b",
+     "text": "4 km"
+    },
+    {
+     "id": "c",
+     "text": "400 m"
+    },
+    {
+     "id": "d",
+     "text": "100 km"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Pada skala 1 : 100.000, jarak 1 cm mewakili 1 km. Jadi, 4 cm mewakili 4 km.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0016-3",
+   "subject": "ipas",
+   "element": "geografi",
+   "topic": "membaca_peta",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0016",
+   "stem": "Kapan peta digital lebih membantu daripada peta cetak?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Saat tidak ada ponsel maupun sinyal"
+    },
+    {
+     "id": "b",
+     "text": "Saat kita tersesat dan ingin mengetahui letak kita sekarang"
+    },
+    {
+     "id": "c",
+     "text": "Saat ponsel kehabisan daya di tengah hutan"
+    },
+    {
+     "id": "d",
+     "text": "Saat kita memajang peta Indonesia di dinding kelas"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Peta digital dapat menunjukkan letak kita saat itu juga. Namun, peta digital memerlukan ponsel yang menyala. Tanpa ponsel, peta cetak lebih berguna.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0017-1",
+   "subject": "ipas",
+   "element": "sejarah",
+   "topic": "perjuangan_pahlawan",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0017",
+   "stem": "Menurut kartu, nama asli Pattimura adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "Benteng Duurstede"
+    },
+    {
+     "id": "b",
+     "text": "Thomas Matulessy"
+    },
+    {
+     "id": "c",
+     "text": "Saparua"
+    },
+    {
+     "id": "d",
+     "text": "Maluku"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "evidence": "Nama aslinya Thomas Matulessy.",
+   "explanation": "Kartu menyebutkan bahwa nama asli Pattimura adalah Thomas Matulessy. Saparua adalah tempat perjuangannya.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0017-2",
+   "subject": "ipas",
+   "element": "sejarah",
+   "topic": "perjuangan_pahlawan",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0017",
+   "stem": "Mengapa rakyat Saparua melawan Belanda?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Karena dipaksa bekerja dan hidup menderita"
+    },
+    {
+     "id": "b",
+     "text": "Karena diminta oleh pasukan Belanda"
+    },
+    {
+     "id": "c",
+     "text": "Karena dilarang membangun universitas"
+    },
+    {
+     "id": "d",
+     "text": "Karena ingin menguasai negeri Belanda"
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Belanda menguasai perdagangan rempah-rempah dan memaksa rakyat bekerja. Penderitaan itulah yang membuat rakyat melawan.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0017-3",
+   "subject": "ipas",
+   "element": "sejarah",
+   "topic": "perjuangan_pahlawan",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pgk_kategori",
+   "stimulus_id": "st-ipas-0017",
+   "stem": "Tentukan apakah sikap siswa berikut sesuai atau tidak sesuai dengan semangat juang Pattimura!",
+   "labels": [
+    "Sesuai",
+    "Tidak sesuai"
+   ],
+   "statements": [
+    {
+     "text": "Tetap membela teman yang diperlakukan tidak adil.",
+     "answer": "Sesuai"
+    },
+    {
+     "text": "Menyerah sebelum mencoba mengerjakan tugas yang sulit.",
+     "answer": "Tidak sesuai"
+    },
+    {
+     "text": "Bersatu dengan teman sekelas untuk menyelesaikan masalah.",
+     "answer": "Sesuai"
+    },
+    {
+     "text": "Ikut berbuat curang karena ditawari hadiah.",
+     "answer": "Tidak sesuai"
+    }
+   ],
+   "explanation": "Pattimura berani membela rakyat, bersatu, dan teguh pada pendiriannya. Menyerah sebelum mencoba dan berbuat curang bertentangan dengan semangat itu.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0018-1",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "mitigasi_perubahan_iklim",
+   "level": 1,
+   "difficulty": 1,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0018",
+   "stem": "Menurut kartu, gas yang menahan panas di sekitar Bumi adalah ....",
+   "options": [
+    {
+     "id": "a",
+     "text": "helium"
+    },
+    {
+     "id": "b",
+     "text": "karbon dioksida"
+    },
+    {
+     "id": "c",
+     "text": "nitrogen"
+    },
+    {
+     "id": "d",
+     "text": "oksigen"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "evidence": "Kendaraan dan pabrik menghasilkan karbon dioksida.",
+   "explanation": "Kartu menyebutkan bahwa kendaraan dan pabrik menghasilkan karbon dioksida, dan gas ini menahan panas di sekitar Bumi.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0018-2",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "mitigasi_perubahan_iklim",
+   "level": 2,
+   "difficulty": 2,
+   "format": "pgk_mcma",
+   "stimulus_id": "st-ipas-0018",
+   "stem": "Manakah yang termasuk mitigasi perubahan iklim? (Pilih semua yang benar.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bersepeda ke sekolah yang jaraknya dekat"
+    },
+    {
+     "id": "b",
+     "text": "Menebang hutan untuk lahan parkir"
+    },
+    {
+     "id": "c",
+     "text": "Mematikan lampu yang tidak dipakai"
+    },
+    {
+     "id": "d",
+     "text": "Menanam pohon di halaman sekolah"
+    },
+    {
+     "id": "e",
+     "text": "Menyalakan mesin mobil saat parkir lama"
+    }
+   ],
+   "answer": [
+    "a",
+    "c",
+    "d"
+   ],
+   "explanation": "Menanam pohon, bersepeda, dan menghemat listrik mengurangi karbon dioksida. Menebang hutan dan membiarkan mesin menyala justru menambahnya.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  },
+  {
+   "id": "ipas-0018-3",
+   "subject": "ipas",
+   "element": "energi",
+   "topic": "mitigasi_perubahan_iklim",
+   "level": 3,
+   "difficulty": 3,
+   "format": "pg",
+   "stimulus_id": "st-ipas-0018",
+   "stem": "Mengapa warga di pulau kecil dan pesisir sangat terancam oleh suhu Bumi yang meningkat?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Karena es kutub hanyut sampai ke pantai mereka"
+    },
+    {
+     "id": "b",
+     "text": "Karena permukaan laut naik dan dapat menggenangi tempat tinggal mereka"
+    },
+    {
+     "id": "c",
+     "text": "Karena pohon tidak dapat tumbuh di pulau kecil"
+    },
+    {
+     "id": "d",
+     "text": "Karena semua pabrik berada di pulau kecil"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Suhu yang meningkat membuat es di kutub mencair dan permukaan laut naik. Daerah yang rendah di tepi laut dapat tergenang lebih dahulu.",
+   "source": "ai",
+   "review": {
+    "status": "approved",
+    "date": "2026-12-19",
+    "checks": [
+     "schema",
+     "text_rules",
+     "evidence",
+     "resolve_match",
+     "parent"
+    ]
+   }
+  }
+ ]
+}
