@@ -2,7 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SPECIES, LOOKS, TIER_NAMES, pickSpecies, pixels } from '../docs/js/species.js';
-import { TOPIC_NAMES } from '../docs/js/math.js';
 
 test('species table: hundreds of entries, unique ids, valid rows', () => {
   assert.ok(SPECIES.length >= 200, `only ${SPECIES.length} species`);
@@ -18,7 +17,8 @@ test('species table: hundreds of entries, unique ids, valid rows', () => {
 });
 
 test('old saves still count: the first nine fish keep their old ids', () => {
-  for (const topic of Object.keys(TOPIC_NAMES)) assert.ok(SPECIES.some(s => s.id === topic), `missing old fish ${topic}`);
+  const OLD = ['pecahan_senilai', 'banding_pecahan', 'bentuk_pecahan', 'operasi_cacah', 'operasi_pecahan', 'kpk_fpb', 'konversi_panjang', 'konversi_berat', 'konversi_waktu'];
+  for (const topic of OLD) assert.ok(SPECIES.some(s => s.id === topic), `missing old fish ${topic}`);
 });
 
 test('rarity follows difficulty', () => {

@@ -13,12 +13,18 @@ export const TOPICS = {
   evaluasi_apresiasi: ['relevansi', 'kesesuaian', 'respons_emosional'],
 };
 const LEVEL = { pemahaman_tekstual: 1, pemahaman_inferensial: 2, evaluasi_apresiasi: 3 };
-// IPAS kelas VI (Kurikulum Merdeka, the chapters of his school book): chapter → its sections A–D. TKA doesn't test IPAS.
+// IPAS: chapter → sections. The first four chapters are his kelas VI school book; the rest, and the matching names there,
+// follow the IPAS list in his TKA practice book.
 export const IPAS_TOPICS = {
   budaya: ['keragaman_budaya', 'kearifan_lokal', 'melestarikan_budaya', 'kearifan_lokal_globalisasi'],
   energi: ['hemat_energi', 'energi_alternatif', 'mitigasi_perubahan_iklim'],
   ekonomi: ['keragaman_ekonomi', 'tahapan_kegiatan_ekonomi', 'ekonomi_kreatif'],
   alam_semesta: ['alam_semesta', 'tata_surya', 'bumi_dan_pergerakannya', 'posisi_bumi_bulan_matahari'],
+  tubuh_manusia: ['sistem_organ', 'kesehatan_tubuh'],
+  ekosistem: ['biotik_abiotik', 'keseimbangan_ekosistem'],
+  gelombang: ['bunyi', 'cahaya'],
+  geografi: ['letak_geografis_indonesia', 'membaca_peta'],
+  sejarah: ['perjuangan_pahlawan'],
 };
 const TYPES = ['teks_informasi', 'teks_fiksi', 'puisi', 'kartu_ipas']; // kartu_ipas: a short IPAS reading card
 // ponytail: tiny blocklist; the parent's review is the real age-appropriateness gate.

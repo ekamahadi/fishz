@@ -58,7 +58,7 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
 }
 const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 'deep' : grid[y * W + x]);
 const setT = (x, y, t) => { grid[y * W + x] = t; };
-for (let x = 2; x <= 10; x++) setT(x, 19, 'dock');                       // dermaga ke Teluk Bilangan
+for (let x = 3; x <= 10; x++) setT(x, 19, 'dock');                       // dermaga ke Teluk Bilangan; perahu lewat di ujungnya
 for (let i = 0; i <= 9; i++) setT(33 + i, 13 - i, 'bridge'), setT(34 + i, 13 - i, 'bridge'); // jembatan ke Pulau Pustaka
 for (let x = 37; x <= 39; x++) setT(x, 24, 'dock');                    // titian kayu ke Hutan Bakau
 const THINGS = [
@@ -95,6 +95,7 @@ addEventListener('keydown', e => {
   keys.add(e.key.toLowerCase());
   if (e.key === ' ' || e.key.toLowerCase() === 'e') { e.preventDefault(); interact(); }
   if (e.key.toLowerCase() === 'b') openBook();
+  if (e.key.toLowerCase() === 'p') toggleBoat();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 addEventListener('pointerdown', () => { lastInput = Date.now(); });
@@ -355,7 +356,7 @@ const LEGS_SIDE = [['.....osssso.....', '.....offfffo....', '.....ooooooo....'],
   ['....osso.osso...', '...offo...offo..', '...ooo.....ooo..'],
   ['....oSSo.osso...', '...offo...offo..', '...ooo.....ooo..']];
 const STEP = [0, 1, 0, 2]; // stand, step, stand, other step
-// Fishing poses face right (24 px wide for the rod) and are mirrored, since he always fishes to his left.
+// Fishing poses face right (24 px wide for the rod); mirrored when he casts to his left (always so on the pier).
 const line = (dot, x0, y0, x1, y1, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) dot(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), c); };
 const ROD_TIP = { wait: [23, 9], bite: [19, 0] };
 // The shop (in Pasar Ikan). Hats and shirts change how he looks; décor appears on the island (DECOR). Cost 0 = his from the start.
@@ -378,7 +379,7 @@ const SHOP = [
   { id: 'bendera', kind: 'decor', name: 'Bendera Merah Putih', cost: 120, where: 'di tengah pulau' },
   { id: 'payung', kind: 'decor', name: 'Payung Pantai', cost: 160, where: 'di pantai barat' },
   { id: 'api-unggun', kind: 'decor', name: 'Api Unggun', cost: 300, where: 'di pantai barat daya' },
-  { id: 'jukung', kind: 'decor', name: 'Perahu Jukung', cost: 500, where: 'tertambat di dermaga' },
+  { id: 'jukung', kind: 'decor', name: 'Perahu Jukung', cost: 500, where: 'di dermaga, siap berlayar' },
 ];
 let WALK, FISHING;
 // Dress him in the hat and shirt he picked: rebuilds his sprites (at start and when he changes clothes).
@@ -439,13 +440,19 @@ const POST = art(20, 30, (dot, box) => {
   for (let y = 2; y < 11; y++) { const hw = Math.round(3 + (y - 2) * 0.9); box(10 - hw, y, hw * 2, 1, y % 2 ? 'thatch' : 'thatchDark'); } // nipah roof
   box(13, 20, 6, 5, 'paper'); box(15, 21, 2, 3, 'leaf');                         // sign with a leaf
 });
+// The same canoe turned a quarter, for sailing up and down.
+const JUKUNG_UP = (() => {
+  const c = Object.assign(document.createElement('canvas'), { width: JUKUNG.height, height: JUKUNG.width }), g = c.getContext('2d');
+  g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(JUKUNG, 0, 0);
+  return c;
+})();
 const DECOR = {
   'kebun-bunga': { at: [[14, 17]], frames: [FLOWER_BED], flat: true },
   lampion: { at: [[11, 18], [11, 20]], frames: [LANTERN] },
   bendera: { at: [[24, 18]], frames: FLAG },
   payung: { at: [[10, 22]], frames: [UMBRELLA] },
   'api-unggun': { at: [[12, 24]], frames: FIRE },
-  jukung: { at: [[4, 20]], frames: [JUKUNG], flat: true },
+  jukung: { at: [], frames: [JUKUNG] }, // drawn and sailed by the boat code below
 };
 const BOBBER = sprite(['.oo.', 'orro', 'owwo', '.oo.'], { o: 'outline', r: 'red', w: 'white' });
 // Rangkong, the hornbill guide: perches on the quest board, blinks, and now and then looks the other way.
@@ -480,15 +487,16 @@ function drawPlayer(px, py, time) {
   const top = py + 30 - 24 * ART; // feet at the bottom row
   if (fishing) {
     const pose = fishing.bite ? 'bite' : 'wait', [tx, ty] = ROD_TIP[pose], [bx, by] = fishing.at;
-    blitFlip(FISHING[pose], px - 8 * ART, top);
+    const left = fishing.side === 'left', tip = (tx + 0.5) * ART;
+    if (left) blitFlip(FISHING[pose], px - 8 * ART, top); else blit(FISHING[pose], px, top);
     const b = by + Math.round(Math.sin(time / 200)) * ART;
     ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1; ctx.beginPath();
-    ctx.moveTo(px + TILE - (tx + 0.5) * ART, top + (ty + 0.5) * ART); ctx.lineTo(bx, b); ctx.stroke();
+    ctx.moveTo(left ? px + TILE - tip : px + tip, top + (ty + 0.5) * ART); ctx.lineTo(bx, b); ctx.stroke();
     blit(BOBBER, bx - 2 * ART, b - 2 * ART);
     if (fishing.bite) { ctx.fillStyle = '#fff'; ctx.font = 'bold 22px system-ui'; ctx.fillText('!', bx - 3, b - 10); }
     return;
   }
-  const f = keysMoving() && !busy ? STEP[Math.floor(time / 140) % 4] : 0;
+  const f = keysMoving() && !busy && !boat.aboard ? STEP[Math.floor(time / 140) % 4] : 0;
   if (me.dir === 'left') blitFlip(WALK.right[f], px, top); else blit(WALK[me.dir][f], px, top);
 }
 
@@ -523,7 +531,13 @@ function frame(time) {
     const img = d.frames[Math.floor(time / 400) % d.frames.length];
     for (const [x, y] of d.at) sorted.push([(y + (d.flat ? 0 : 1)) * TILE, () => blit(img, x * TILE + Math.round(8 - img.width / 2) * ART - camX, (y + 1) * TILE - img.height * ART - camY)]);
   }
-  sorted.push([me.y + 30, () => drawPlayer(snap(me.x - camX), snap(me.y - camY), time)]);
+  const drawMe = (bob = 0) => drawPlayer(snap(me.x - camX), snap(me.y - camY) + bob, time);
+  if (hasBoat()) sorted.push([boat.y - (boat.aboard ? 0 : 16), () => { // he stands in it, or it floats beside him
+    const img = boat.upright ? JUKUNG_UP : JUKUNG, bob = Math.round(Math.sin(time / 500)) * ART;
+    blit(img, snap(boat.x - camX) - (img.width * ART) / 2, snap(boat.y - camY) - (img.height * ART) / 2 + bob);
+    if (boat.aboard) drawMe(bob);
+  }]);
+  if (!boat.aboard) sorted.push([me.y + 30, () => drawMe()]);
   sorted.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
   const [r, g, b, a] = daylight(); // the light follows the laptop's clock
   if (a > 0.005) { ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${a})`; ctx.fillRect(0, 0, vw, vh); }
@@ -531,27 +545,60 @@ function frame(time) {
   requestAnimationFrame(frame);
 }
 function move(dt) {
-  let dx = 0, dy = 0; const v = 0.16 * dt;
+  let dx = 0, dy = 0; const v = (boat.aboard ? 0.2 : 0.16) * dt;
   if (keys.has('arrowleft') || keys.has('a')) { dx -= v; me.dir = 'left'; }
   if (keys.has('arrowright') || keys.has('d')) { dx += v; me.dir = 'right'; }
   if (keys.has('arrowup') || keys.has('w')) { dy -= v; me.dir = 'up'; }
   if (keys.has('arrowdown') || keys.has('s')) { dy += v; me.dir = 'down'; }
-  // Feet must be on a walkable tile AND, on land, inside the drawn shoreline (tiles alone would let him
-  // stand up to half a tile out on the water). The dock and bridge are walkable over water.
-  const ok = (x, y) => {
-    const fx = x + 16, fy = y + 26, tx = Math.floor(fx / TILE), ty = Math.floor(fy / TILE);
-    return walkable(tx, ty) && (['dock', 'bridge'].includes(at(tx, ty)) ||
-      ISLANDS.some(i => isl(fx / TILE - 0.5, fy / TILE - 0.5, i.cx, i.cy, i.rx, i.ry) < i.ring.sand)) &&
-      !(tree(tx, ty) && Math.abs(fx - tx * TILE - 16) < 7 && fy - ty * TILE > 20); // only the trunk blocks
-  };
-  if (ok(me.x + dx, me.y)) me.x += dx;
-  if (ok(me.x, me.y + dy)) me.y += dy;
+  if (boat.aboard) return sail(dx, dy);
+  if (canStand(me.x + dx, me.y)) me.x += dx;
+  if (canStand(me.x, me.y + dy)) me.y += dy;
+}
+// Feet must be on a walkable tile AND, on land, inside the drawn shoreline (tiles alone would let him
+// stand up to half a tile out on the water). The dock and bridge are walkable over water.
+function canStand(x, y) {
+  const fx = x + 16, fy = y + 26, tx = Math.floor(fx / TILE), ty = Math.floor(fy / TILE);
+  return walkable(tx, ty) && (['dock', 'bridge'].includes(at(tx, ty)) || onLand(fx, fy)) &&
+    !(tree(tx, ty) && Math.abs(fx - tx * TILE - 16) < 7 && fy - ty * TILE > 20); // only the trunk blocks
+}
+const onLand = (px, py) => ISLANDS.some(i => isl(px / TILE - 0.5, py / TILE - 0.5, i.cx, i.cy, i.rx, i.ry) < i.ring.sand);
+
+// ── Boat: the Perahu Jukung from the shop. P boards it and gets off; the walking keys steer it. ──
+// It isn't saved: when the game is reopened he starts on the island and the boat is back at the pier.
+const BOAT_R = 22; // room the hull needs around its centre; the bow may slide onto the sand, like a beached canoe
+const boat = { x: 7 * TILE, y: 20.75 * TILE, aboard: false, upright: false }; // moored at the inner end of the west pier
+const hasBoat = () => state.player.owned.includes('jukung');
+const water = (px, py) => {
+  const x = Math.floor(px / TILE), y = Math.floor(py / TILE);
+  return px >= 0 && py >= 0 && x < W && y < H && !['dock', 'bridge'].includes(at(x, y)) && !mangrove(x, y) && !onLand(px, py);
+};
+const canFloat = (x, y) => [0, 1, 2, 3, 4, 5, 6, 7].every(i => water(x + BOAT_R * Math.cos(i * Math.PI / 4), y + BOAT_R * Math.sin(i * Math.PI / 4)));
+function sail(dx, dy) {
+  if (dx || dy) boat.upright = !dx;
+  if (canFloat(boat.x + dx, boat.y)) boat.x += dx;
+  if (canFloat(boat.x, boat.y + dy)) boat.y += dy;
+  me.x = boat.x - 16; me.y = boat.y - 28; // he stands in the middle, so the camera follows as usual
+}
+// The closest place to step off: any beach, pier or bridge within reach. Null in open water.
+function landing() {
+  for (let r = BOAT_R; r <= 58; r += 6) for (let i = 0; i < 24; i++) {
+    const x = boat.x + r * Math.cos(i * Math.PI / 12) - 16, y = boat.y + r * Math.sin(i * Math.PI / 12) - 26;
+    if (canStand(x, y)) return [x, y];
+  }
+  return null;
+}
+const boatHint = () => boat.aboard ? (landing() ? 'P: turun dari perahu' : '')
+  : hasBoat() && Math.hypot(me.x + 16 - boat.x, me.y + 26 - boat.y) <= 60 ? 'P: naik perahu' : '';
+function toggleBoat() {
+  if (fishing || !boatHint()) return;
+  if (boat.aboard) { [me.x, me.y] = landing(); boat.aboard = false; } else { boat.aboard = true; sail(0, 0); }
 }
 const tileOfMe = () => [Math.floor((me.x + 16) / TILE), Math.floor((me.y + 26) / TILE)];
 const near = (x, y, r = 1.6) => { const [mx, my] = tileOfMe(); return Math.hypot(mx - x, my - y) <= r; };
 
 // What Space would do right here.
 function context() {
+  if (boat.aboard) return { do: 'fish', text: 'Spasi: lempar kail dari perahu' };
   const [mx, my] = tileOfMe();
   if (at(mx, my) === 'dock' && ['deep', 'shallow'].some(w => [at(mx - 1, my), at(mx, my - 1), at(mx, my + 1)].includes(w)) && mx <= 6) return { do: 'fish', text: 'Spasi: lempar kail di Teluk Bilangan' };
   const b = bottles.findIndex(([x, y]) => near(x, y, 1.2));
@@ -561,8 +608,8 @@ function context() {
   return null;
 }
 function showHint() {
-  const h = document.getElementById('hint'), c = !busy && !fishing && context();
-  h.style.display = c ? 'block' : 'none'; if (c) h.textContent = c.text;
+  const h = document.getElementById('hint'), text = busy || fishing ? '' : [context()?.text, boatHint()].filter(Boolean).join(' · ');
+  h.style.display = text ? 'block' : 'none'; h.textContent = text;
 }
 function interact() {
   const c = context(); if (!c) return;
@@ -581,10 +628,20 @@ function cast() {
   const rod = RODS[state.player.rod - 1];
   if (state.player.bag.length >= rod.bag) return toast('Tasmu penuh! Jual dulu di Pasar Ikan.');
   const [mx, my] = tileOfMe();
-  // Aim up and to the left: from any fishing spot on the pier that tile is open water, never the planks.
-  fishing = { at: [(mx - 2) * TILE - camOffset().x + 16, (my - 1) * TILE - camOffset().y + 16], bite: false };
+  // On the pier, aim up and to the left: from any fishing spot there that tile is open water, never the planks.
+  const spot = boat.aboard ? boatCast() : { x: (mx - 2) * TILE + 16, y: (my - 1) * TILE + 16, side: 'left' };
+  if (!spot) return toast('Di sini terlalu sempit. Geser perahumu sedikit, lalu lempar lagi.');
+  fishing = { at: [spot.x - camOffset().x, spot.y - camOffset().y], side: spot.side, bite: false };
   const wait = rod.bite[0] + Math.random() * (rod.bite[1] - rod.bite[0]);
   setTimeout(() => { if (!fishing) return; fishing.bite = true; setTimeout(reel, 600); }, wait);
+}
+// From the boat: cast to the side he faces, or the other side if land is in the way.
+function boatCast() {
+  for (const side of me.dir === 'right' ? ['right', 'left'] : ['left', 'right']) for (const dy of [-12, 28, -52]) {
+    const x = boat.x + (side === 'left' ? -76 : 76), y = boat.y + dy;
+    if (water(x, y)) return { x, y, side };
+  }
+  return null;
 }
 // Camera, snapped to whole device pixels: tiles then land exactly on the pixel grid, so edges stay crisp
 // and no background shows through as seams between tiles.
@@ -661,7 +718,7 @@ function ask(ctxQ, done, keepOpen = false) {
         `<tr><td>${T(s.text)}</td>${q.labels.map(l => `<td class="c"><input type="radio" name="s${i}" value="${esc(l)}" aria-label="${esc(l)}"></td>`).join('')}</tr>`).join('')}</table>`
     : `<div class="opts">${opts.map(o => `<button class="opt" data-id="${o.id}">${multi ? '<input type="checkbox" tabindex="-1">' : ''}<span class="L">${o.L}.</span><span>${T(o.text)}</span></button>`).join('')}</div>`;
   const needsSubmit = multi || q.format === 'pgk_kategori';
-  const question = `<p class="stem">${T(q.stem)}</p>${multi ? `<p class="sub">Pilih semua jawaban yang benar, lalu tekan ${kind === 'math' ? 'Tarik' : 'Jawab'}.</p>` : ''}${body}
+  const question = `<p class="stem">${T(q.stem)}</p>${kind === 'math' && q.figure ? `<div class="figure">${q.figure}</div>` : ''}${multi ? `<p class="sub">Pilih semua jawaban yang benar, lalu tekan ${kind === 'math' ? 'Tarik' : 'Jawab'}.</p>` : ''}${body}
     <div class="actions">${needsSubmit ? `<button class="btn" id="submit">${kind === 'math' ? 'Tarik!' : 'Jawab'}</button>` : ''}</div><div id="after"></div>`;
   open(`<h2>${esc(title)}</h2><p class="sub">Baca dengan teliti: jawaban salah −${penaltyFor(q.level)} 🪙</p>` + (passage
     ? `<div class="cols"><div class="passage"><h3>${esc(passage.title)}</h3>${esc(passage.body)}</div><div>${question}</div></div>`
@@ -837,7 +894,7 @@ function openQuests() {
   const qs = questList();
   open(`<h2>Papan Tugas</h2><p class="sub">Rangkong berkata: “Selesaikan semua tugas hari ini untuk hadiah 50 🪙!”</p>
     ${qs.map(q => `<div class="row"><span>${q.prog >= q.target ? '✅' : '⬜'} ${esc(q.text)}</span><span>${q.prog}/${q.target}</span></div>`).join('')}
-    <p class="sub" style="margin-top:12px">Botol pesan muncul di pantai. Kail dilempar dari ujung dermaga di barat. Tekan B untuk Buku Tangkapan.</p>
+    <p class="sub" style="margin-top:12px">Botol pesan muncul di pantai. Kail dilempar dari ujung dermaga di barat. Punya Perahu Jukung? Tekan P di dekatnya untuk berlayar. Tekan B untuk Buku Tangkapan.</p>
     <div class="actions"><button class="btn alt" id="x">Tutup</button></div>`);
   box.querySelector('#x').onclick = close;
 }

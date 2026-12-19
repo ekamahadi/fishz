@@ -9,7 +9,7 @@ The game is in Bahasa Indonesia. It has no accounts, no chat, no ads and no trac
 ## Features
 
 - **Questions as gameplay**
-  - Fishing at the pier (Teluk Bilangan) asks a math question. 22 generators make fresh numbers every time, covering fractions, decimals and percents, whole-number operations, KPK/FPB and unit conversions, at levels 1–2.
+  - Fishing at the pier (Teluk Bilangan) asks a math question. Generators (49 of them) make fresh numbers every time, at levels 1–3. They cover numbers (fractions, decimals, percents, KPK/FPB), flat and solid shapes, measurement (length, weight, volume, time, speed, perimeter, area, angles, estimation) and reading data. Figures and charts are drawn by code.
   - Message bottles hold Bahasa reading passages: short texts with several questions each, in the three TKA formats (single answer, choose-all-that-apply, and true/false per statement).
 - **Spaced repetition** (`srs.js`): every question moves through review boxes 3 → 7 → 14 days and retires once mastered. A wrong answer comes back later in the same session.
   - The difficulty mix adapts per topic, aiming for about 75–80% correct.
@@ -32,9 +32,11 @@ The game is in Bahasa Indonesia. It has no accounts, no chat, no ads and no trac
   - *Lose:* a wrong answer costs coins by difficulty, inversely (easy questions cost more): level 1 costs 10, level 2 costs 6, level 3 costs 3. One answer never costs more than 15, and coins never go below 0. Reporting a faulty question ("Laporkan soal ini salah") gives the coins back. Tune it with `PENALTY` / `MAX_PENALTY` in `game.js`.
   - *Spend:*
     - Better rods (bigger bag, faster bites).
-    - In the **Toko Pulau** shop: caping and kaos colours, and island décor (flower bed, pier lanterns, flag, beach umbrella, campfire, jukung). Décor stays on the island for good.
+    - In the **Toko Pulau** shop: caping and kaos colours, and island décor (flower bed, pier lanterns, flag, beach umbrella, campfire). Décor stays on the island for good.
+    - The **Perahu Jukung**, a boat he can sail.
+- **Sailing:** once he owns the Perahu Jukung, **P** next to it boards it and **P** beside any beach or pier gets off. The walking keys steer it over water, and Space casts the line from the boat with the same questions, bag and rods as the pier. The boat waits where he left it and is back at the pier when the game is reopened.
 - **Time of day:** the island's light follows the laptop's clock: pagi, siang, sore and malam, shown in the top bar. It's cosmetic only, and there's no daily play limit.
-- **Hutan Bakau** (Phase 3): a mangrove islet reached by a boardwalk. Its observation post serves short IPAS reading cards (40–80 words, 2–3 questions each) from the four chapters of the kelas VI IPAS book: culture and local wisdom, saving energy and climate, community economy, and the universe. A right answer pays +5 coins. New cards are limited to 2 a day, counted separately from the bottles.
+- **Hutan Bakau** (Phase 3): a mangrove islet reached by a boardwalk. Its observation post serves short IPAS reading cards (40–80 words, 2–3 questions each). Topics come from his kelas VI IPAS book and the IPAS list in his TKA practice book. A right answer pays +5 coins. New cards are limited to 2 a day, counted separately from the bottles.
 - **Parent view** (`parent.html`, behind a 4-digit PIN):
   - Today's minutes, a weekday streak (≥30 minutes) and a 14-day chart.
   - Accuracy by subject and topic, and weak areas.
@@ -94,9 +96,8 @@ review.html              local page for reviewing draft batches (reads content/d
 
 - **Phase 0–1 (done):** setup, the island, fishing (math) and bottles (Bahasa), spaced repetition, the parent view, pixel art, species, the coin system and the shop.
 - **Phase 2 (next):**
-  - The shipyard and boat routes (geometry, measurement, speed).
-  - Data price boards (charts).
-  - Level-3 math questions.
+  - The shipyard (crafting with geometry and measurement).
+  - More level-3 math questions.
   - A full TKA practice exam (*Simulasi*).
 - **Phase 3:** IPAS in the Hutan Bakau area. TKA doesn't test IPAS, so it stays a small optional part.
   - **Built:** the islet, the boardwalk, the mangroves and the observation post.
